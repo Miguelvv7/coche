@@ -1,0 +1,236 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { mainNav } from "@/config/nav";
+import { fullAddressLine, site } from "@/config/site";
+import { whatsappMessages, whatsappUrl, telUrl } from "@/lib/whatsapp";
+import {
+  Close,
+  Instagram,
+  Menu,
+  Phone,
+  Pin,
+  Search,
+  WhatsApp,
+} from "@/components/ui/icons";
+import { Logo } from "@/components/ui/logo";
+
+/** Lee la ruta actual (hook dinámico) y la pasa al header. Se envuelve en <Suspense> en el layout. */
+export function HeaderWithPath() {
+  return <Header pathname={usePathname()} />;
+}
+
+export function Header({ pathname }: { pathname: string | null }) {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Bloqueo de scroll, Escape y trampa de foco mientras el menú está abierto
+  useEffect(() => {
+    if (!open) return;
+    const toggle = toggleRef.current;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusables = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          "a[href], button:not([disabled])",
+        ) ?? [],
+      );
+    focusables()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Tab") {
+        const els = focusables();
+        if (!els.length) return;
+        const first = els[0];
+        const last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKey);
+      toggle?.focus();
+    };
+  }, [open]);
+
+  const isActive = (href: string) =>
+    pathname == null
+      ? false
+      : href === "/"
+        ? pathname === "/"
+        : pathname.startsWith(href);
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          scrolled || open
+            ? "border-b border-white/10 bg-ink/95 backdrop-blur-md lg:bg-ink/85"
+            : "border-b border-transparent"
+        }`}
+      >
+        <div
+          className={`hidden overflow-hidden border-b border-white/10 transition-[max-height,opacity] duration-300 lg:block ${scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"}`}
+        >
+          <div className="container-x flex h-9 items-center justify-between text-[0.8125rem] text-paper/70">
+            <p className="flex items-center gap-2">
+              <Pin className="size-3.5 text-red" /> {fullAddressLine()}
+            </p>
+            <div className="flex items-center gap-6">
+              <a
+                href={telUrl}
+                className="flex items-center gap-2 hover:text-white"
+              >
+                <Phone className="size-3.5 text-red" /> {site.phone.display}
+              </a>
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-white"
+              >
+                <Instagram className="size-3.5 text-red" /> @jcl_automocion
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="container-x flex h-16 items-center justify-between lg:h-20">
+          <Link
+            href="/"
+            className="flex items-center gap-3"
+            aria-label="JCL Automoción — Inicio"
+          >
+            <Logo size={46} priority />
+          </Link>
+
+          <nav aria-label="Principal" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {mainNav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className="relative px-3 py-2 text-sm font-medium text-paper/75 transition-colors hover:text-white aria-[current=page]:text-red-hi"
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-3 -bottom-1 h-[2px] origin-left bg-red-hi transition-transform duration-500 ${
+                        isActive(item.href) ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/vehiculos"
+              aria-label="Buscar vehículos"
+              className="inline-flex size-11 items-center justify-center rounded-md text-red-hi transition-colors hover:bg-white/5 hover:text-white"
+            >
+              <Search />
+            </Link>
+            <a
+              href={whatsappUrl(whatsappMessages.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden min-h-11 items-center gap-2 rounded-md bg-red px-4 font-medium text-[0.8125rem] text-white transition-colors hover:bg-red-hi md:inline-flex"
+            >
+              <WhatsApp className="size-4" /> WhatsApp
+            </a>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="inline-flex size-11 items-center justify-center lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Cerrar menú" : "Abrir menú"}
+              onClick={() => setOpen((o) => !o)}
+            >
+              {open ? (
+                <Close className="size-6" />
+              ) : (
+                <Menu className="size-6" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Menú móvil fullscreen */}
+      <div
+        id="mobile-menu"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menú"
+        hidden={!open}
+        className="fixed inset-0 z-30 bg-ink pt-16 lg:hidden"
+        style={{ animation: open ? "fade-in .35s ease both" : undefined }}
+      >
+        <nav
+          aria-label="Principal móvil"
+          className="container-x flex h-full flex-col justify-between pb-8 pt-8"
+        >
+          <ul className="space-y-1">
+            {mainNav.map((item, i) => (
+              <li key={item.href} className="overflow-hidden">
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="flex items-baseline border-b border-white/10 py-4 text-2xl font-semibold text-paper aria-[current=page]:text-red"
+                  style={{
+                    animation: open
+                      ? `rise .7s var(--ease-out-expo) ${0.04 * i}s both`
+                      : undefined,
+                  }}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="space-y-3">
+            <a
+              href={whatsappUrl(whatsappMessages.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-14 items-center justify-center gap-3 bg-red font-medium text-sm text-white"
+            >
+              <WhatsApp className="size-5" /> Escríbenos por WhatsApp
+            </a>
+            <a
+              href={telUrl}
+              className="flex min-h-14 items-center justify-center gap-3 border border-white/20 font-medium text-sm"
+            >
+              <Phone className="size-5" /> {site.phone.display}
+            </a>
+          </div>
+        </nav>
+      </div>
+    </>
+  );
+}

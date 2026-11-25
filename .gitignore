@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Datos locales del catálogo (fotos y JSON)
+/data/
+.env*.local
+!.env.example
