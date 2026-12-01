@@ -1,5 +1,6 @@
 "use client";
 
+import Form from "next/form";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -25,6 +26,8 @@ export function HeaderWithPath() {
 export function Header({ pathname }: { pathname: string | null }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -72,6 +75,19 @@ export function Header({ pathname }: { pathname: string | null }) {
     };
   }, [open]);
 
+  // Escape cierra el buscador y devuelve el foco a la lupa
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        searchBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
+
   const isActive = (href: string) =>
     pathname == null
       ? false
@@ -83,7 +99,7 @@ export function Header({ pathname }: { pathname: string | null }) {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          scrolled || open
+          scrolled || open || searchOpen
             ? "border-b border-white/10 bg-ink/95 backdrop-blur-md lg:bg-ink/85"
             : "border-b border-transparent"
         }`}
@@ -145,13 +161,20 @@ export function Header({ pathname }: { pathname: string | null }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/vehiculos"
-              aria-label="Buscar vehículos"
+            <button
+              ref={searchBtnRef}
+              type="button"
+              aria-label={searchOpen ? "Cerrar buscador" : "Buscar vehículos"}
+              aria-expanded={searchOpen}
+              aria-controls="header-search"
+              onClick={() => {
+                setOpen(false);
+                setSearchOpen((s) => !s);
+              }}
               className="inline-flex size-11 items-center justify-center rounded-md text-red-hi transition-colors hover:bg-white/5 hover:text-white"
             >
-              <Search />
-            </Link>
+              {searchOpen ? <Close /> : <Search />}
+            </button>
             <a
               href={whatsappUrl(whatsappMessages.general)}
               target="_blank"
@@ -167,7 +190,10 @@ export function Header({ pathname }: { pathname: string | null }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => {
+                setSearchOpen(false);
+                setOpen((o) => !o);
+              }}
             >
               {open ? (
                 <Close className="size-6" />
@@ -177,6 +203,47 @@ export function Header({ pathname }: { pathname: string | null }) {
             </button>
           </div>
         </div>
+
+        {searchOpen && (
+          <div
+            id="header-search"
+            className="border-t border-white/10 bg-ink"
+            style={{ animation: "fade-in .25s ease both" }}
+          >
+            <Form
+              action="/vehiculos"
+              role="search"
+              onSubmit={() => setSearchOpen(false)}
+              className="container-x flex gap-2 py-3"
+            >
+              <label htmlFor="header-q" className="sr-only">
+                Buscar coche
+              </label>
+              <div className="relative min-w-0 flex-1">
+                <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-paper/50" />
+                <input
+                  id="header-q"
+                  name="q"
+                  type="search"
+                  inputMode="search"
+                  enterKeyHint="search"
+                  autoComplete="off"
+                  maxLength={80}
+                  required
+                  autoFocus
+                  placeholder="Marca, modelo, año, combustible…"
+                  className="h-12 w-full rounded-md border border-white/15 bg-graphite pl-12 pr-3 text-base text-paper placeholder:text-paper/45 focus:border-red-hi focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="h-12 shrink-0 rounded-md bg-red px-5 text-sm font-semibold text-white transition-colors hover:bg-red-hi"
+              >
+                Buscar
+              </button>
+            </Form>
+          </div>
+        )}
       </header>
 
       {/* Menú móvil fullscreen */}

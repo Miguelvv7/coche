@@ -1,5 +1,8 @@
 import {
   CATEGORIES,
+  categoryLabel,
+  fuelLabel,
+  transmissionLabel,
   FUELS,
   STATUSES,
   TRANSMISSIONS,
@@ -22,6 +25,8 @@ export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 ];
 
 export type Filters = {
+  /** Búsqueda libre: marca, modelo, versión, año, combustible, color… */
+  q?: string;
   make?: string;
   model?: string;
   priceMin?: number;
@@ -60,7 +65,9 @@ const oneOf = <T extends string>(
   v != null && (list as readonly string[]).includes(v) ? (v as T) : undefined;
 
 export function parseFilters(params: URLSearchParams): Filters {
+  const q = params.get("q");
   return {
+    q: q && q.trim() ? q.slice(0, 80) : undefined,
     make: params.get("marca")?.trim() || undefined,
     model: params.get("modelo")?.trim() || undefined,
     priceMin: toInt(params.get("precioMin")),
@@ -95,6 +102,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   const set = (k: string, v: string | number | undefined) => {
     if (v !== undefined && v !== "") p.set(k, String(v));
   };
+  set("q", f.q);
   set("marca", f.make);
   set("modelo", f.model);
   set("precioMin", f.priceMin);
@@ -123,8 +131,40 @@ export function countActiveFilters(f: Filters): number {
 const eq = (a: string, b: string) =>
   a.localeCompare(b, "es", { sensitivity: "base" }) === 0;
 
+/** Minúsculas y sin tildes, para que "diesel" encuentre "Diésel". */
+export const normalizeText = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function searchableText(v: Vehicle): string {
+  return normalizeText(
+    [
+      v.make,
+      v.model,
+      v.version,
+      v.reference,
+      v.year,
+      fuelLabel[v.fuel],
+      transmissionLabel[v.transmission],
+      categoryLabel[v.category],
+      v.color,
+      v.powerCv ? `${v.powerCv} cv` : null,
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
+}
+
+/** Cada palabra buscada debe aparecer en algún dato del coche. */
+export function matchesQuery(v: Vehicle, q: string | undefined): boolean {
+  const words = normalizeText(q ?? "").split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const text = searchableText(v);
+  return words.every((w) => text.includes(w));
+}
+
 export function applyFilters(vehicles: Vehicle[], f: Filters): Vehicle[] {
   const result = vehicles.filter((v) => {
+    if (!matchesQuery(v, f.q)) return false;
     if (f.status ? v.status !== f.status : !DEFAULT_STATUSES.includes(v.status))
       return false;
     if (f.make && !eq(v.make, f.make)) return false;

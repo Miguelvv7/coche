@@ -22,7 +22,7 @@ import {
   transmissionLabel,
   type Vehicle,
 } from "@/lib/vehicles/types";
-import { Close, Sliders } from "@/components/ui/icons";
+import { Close, Search, Sliders } from "@/components/ui/icons";
 import { Concierge } from "./concierge";
 import { useFavorites } from "./favorites";
 import { VehicleCard } from "./vehicle-card";
@@ -444,6 +444,43 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
         <div className="order-last mt-10 lg:order-none lg:mb-8 lg:mt-0">
           <Concierge />
         </div>
+        {/* Búsqueda libre */}
+        <form
+          role="search"
+          className="relative mb-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            (document.activeElement as HTMLElement | null)?.blur();
+          }}
+        >
+          <label htmlFor="catalog-q" className="sr-only">
+            Buscar coche
+          </label>
+          <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-paper/50" />
+          <input
+            id="catalog-q"
+            type="search"
+            inputMode="search"
+            enterKeyHint="search"
+            autoComplete="off"
+            maxLength={80}
+            placeholder="Buscar marca, modelo, año, combustible…"
+            value={filters.q ?? ""}
+            onChange={(e) => set({ q: e.target.value || undefined })}
+            className="h-12 w-full rounded-md border border-white/10 bg-graphite pl-12 pr-12 text-base text-paper placeholder:text-paper/45 transition-colors hover:border-white/25 focus:border-red-hi focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          />
+          {filters.q && (
+            <button
+              type="button"
+              onClick={() => set({ q: undefined })}
+              aria-label="Borrar búsqueda"
+              className="absolute right-1 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center text-paper/60 hover:text-white"
+            >
+              <Close className="size-5" />
+            </button>
+          )}
+        </form>
+
         {/* Barra de resultados */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p
@@ -520,7 +557,9 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
             <p className="mt-3 text-paper/60">
               {onlyFavs
                 ? "Pulsa el corazón de un coche para guardarlo aquí."
-                : "Ningún vehículo coincide con estos filtros."}
+                : filters.q
+                  ? `No tenemos ahora mismo nada que coincida con «${filters.q.trim()}». Escríbenos y te lo buscamos.`
+                  : "Ningún vehículo coincide con estos filtros."}
             </p>
             <button
               type="button"

@@ -229,3 +229,26 @@ describe("filtros Desde/Hasta", () => {
     expect(parseFilters(filtersToParams(f))).toEqual(f);
   });
 });
+
+describe("búsqueda libre", () => {
+  const list = [
+    v({ id: "a", make: "Audi", model: "RS 6 Avant", fuel: "gasolina", year: 2021 }),
+    v({ id: "b", make: "Nissan", model: "Qashqai", fuel: "diesel", year: 2019 }),
+  ];
+  const ids = (q: string) =>
+    applyFilters(list, { q, sort: "recientes" }).map((x) => x.id);
+
+  it("busca por marca y modelo sin importar mayúsculas", () => {
+    expect(ids("audi")).toEqual(["a"]);
+    expect(ids("QASHQAI")).toEqual(["b"]);
+  });
+  it("ignora tildes y exige todas las palabras", () => {
+    expect(ids("diésel")).toEqual(["b"]);
+    expect(ids("audi 2021")).toEqual(["a"]);
+    expect(ids("audi diesel")).toEqual([]);
+  });
+  it("se guarda en la URL como q", () => {
+    expect(parseFilters(new URLSearchParams("q=rs%206")).q).toBe("rs 6");
+    expect(filtersToParams({ q: "rs 6", sort: "recientes" }).get("q")).toBe("rs 6");
+  });
+});
