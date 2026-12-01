@@ -63,7 +63,9 @@ function Select({
       <label
         htmlFor={id}
         className={
-          hideLabel ? "sr-only" : "mb-1.5 block text-[0.8125rem] font-semibold text-paper/80"
+          hideLabel
+            ? "sr-only"
+            : "mb-1.5 block text-[0.8125rem] font-semibold text-paper/80"
         }
       >
         {label}

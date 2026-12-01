@@ -109,7 +109,7 @@ export async function Categories() {
   );
 }
 
-/* ───────────── D+E · Experiencia JCL y Centro de lavado ───────────── */
+/* ───────────── D · Sobre nosotros ───────────── */
 
 function Panel({
   eyebrow,
@@ -141,7 +141,10 @@ function Panel({
         </>
       ) : null}
       <p className="eyebrow relative flex items-center gap-2.5">
-        <span aria-hidden="true" className="h-3 w-[4px] -skew-x-[20deg] bg-red" />
+        <span
+          aria-hidden="true"
+          className="h-3 w-[4px] -skew-x-[20deg] bg-red"
+        />
         {eyebrow}
       </p>
       <h2 className="display relative mt-4 text-[clamp(1.75rem,3vw,2.4rem)]">
@@ -157,18 +160,19 @@ function Panel({
   );
 }
 
-export function AboutAndWash() {
+export function About() {
+  const photo = site.media.showroomPhoto;
   return (
     <section
-      aria-label="JCL Automoción"
+      aria-label="Sobre JCL Automoción"
       className="cv-auto container-x py-20 sm:py-28"
     >
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel
           eyebrow="Sobre nosotros"
           title="Concesionario en Peñaflor"
-          photo={site.media.showroomPhoto}
-          photoAlt="Exposición de JCL Automoción en Peñaflor"
+          photo={null}
+          photoAlt=""
           actions={
             <ButtonLink href="/sobre-nosotros" variant="ghost">
               Conócenos
@@ -182,27 +186,17 @@ export function AboutAndWash() {
             todas tus dudas.
           </p>
         </Panel>
-        <Panel
-          eyebrow="Servicios"
-          title="Centro de lavado"
-          photo={site.media.washPhoto}
-          photoAlt="Centro de lavado de JCL Automoción"
-          actions={
-            <>
-              <ButtonLink href={whatsappUrl(whatsappMessages.lavado)} external>
-                Consultar lavado
-              </ButtonLink>
-              <ButtonLink href="/centro-de-lavado" variant="ghost">
-                Más información
-              </ButtonLink>
-            </>
-          }
-        >
-          <p>
-            En nuestras mismas instalaciones contamos con centro de lavado.
-            Consúltanos servicios, precios y disponibilidad.
-          </p>
-        </Panel>
+        {photo && (
+          <Reveal className="relative min-h-[16rem] overflow-hidden rounded-xl border border-white/10 bg-graphite">
+            <Image
+              src={photo}
+              alt="Fachada de JCL Automoción en el Polígono Industrial El Majuelo de Peñaflor"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </Reveal>
+        )}
       </div>
     </section>
   );
@@ -217,45 +211,45 @@ export function ALaCarta() {
       className="cv-auto relative overflow-hidden"
     >
       <div className="container-x py-16 sm:py-20">
-       <div className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-graphite p-7 sm:p-12 lg:p-14">
-        <div
-          aria-hidden="true"
-          className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 bg-gradient-to-b from-red-hi to-red sm:block [clip-path:polygon(38%_0,58%_0,30%_100%,10%_100%)] opacity-90"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 bg-red/35 sm:block [clip-path:polygon(62%_0,66%_0,38%_100%,34%_100%)]"
-        />
-        <p className="eyebrow flex items-center gap-2.5">
-          <span aria-hidden="true" className="inline-flex gap-[3px]">
-            <span className="h-3 w-[4px] -skew-x-[20deg] bg-red" />
-            <span className="h-3 w-[4px] -skew-x-[20deg] bg-red" />
-          </span>
-          Vehículos a la carta
-        </p>
-        <h2
-          id="carta"
-          className="display mt-5 max-w-3xl text-[clamp(2.1rem,5.5vw,3.6rem)]"
-        >
-          ¿No encuentras el coche{" "}
-          <span className="text-red-hi">que buscas?</span>
-        </h2>
-        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-          <p className="max-w-xl text-lg text-metal lg:col-span-6">
-            Cuéntanos qué vehículo tienes en mente y te informamos sobre nuestro
-            servicio de búsqueda a la carta.
+        <div className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-graphite p-7 sm:p-12 lg:p-14">
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 bg-gradient-to-b from-red-hi to-red sm:block [clip-path:polygon(38%_0,58%_0,30%_100%,10%_100%)] opacity-90"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 bg-red/35 sm:block [clip-path:polygon(62%_0,66%_0,38%_100%,34%_100%)]"
+          />
+          <p className="eyebrow flex items-center gap-2.5">
+            <span aria-hidden="true" className="inline-flex gap-[3px]">
+              <span className="h-3 w-[4px] -skew-x-[20deg] bg-red" />
+              <span className="h-3 w-[4px] -skew-x-[20deg] bg-red" />
+            </span>
+            Vehículos a la carta
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
-            <ButtonLink
-              href={whatsappUrl(whatsappMessages.aLaCarta)}
-              external
-              icon={<WhatsApp className="size-4" />}
-            >
-              Cuéntanos qué buscas
-            </ButtonLink>
+          <h2
+            id="carta"
+            className="display mt-5 max-w-3xl text-[clamp(2.1rem,5.5vw,3.6rem)]"
+          >
+            ¿No encuentras el coche{" "}
+            <span className="text-red-hi">que buscas?</span>
+          </h2>
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <p className="max-w-xl text-lg text-metal lg:col-span-6">
+              Cuéntanos qué vehículo tienes en mente y te informamos sobre
+              nuestro servicio de búsqueda a la carta.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
+              <ButtonLink
+                href={whatsappUrl(whatsappMessages.aLaCarta)}
+                external
+                icon={<WhatsApp className="size-4" />}
+              >
+                Cuéntanos qué buscas
+              </ButtonLink>
+            </div>
           </div>
         </div>
-       </div>
       </div>
     </section>
   );
@@ -378,7 +372,8 @@ export function FinalCta() {
           id="cta-final"
           className="display mx-auto mt-6 max-w-5xl text-[clamp(2.1rem,5vw,3.4rem)]"
         >
-          ¿Te ayudamos a encontrar <span className="text-red-hi">tu coche?</span>
+          ¿Te ayudamos a encontrar{" "}
+          <span className="text-red-hi">tu coche?</span>
         </h2>
         <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink

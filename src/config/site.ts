@@ -22,7 +22,7 @@ export const site = {
   taxId: null as string | null, // CIF — PENDIENTE
   tagline: "Tu próximo coche empieza aquí.",
   description:
-    "Concesionario de coches en Peñaflor (Sevilla) con más de 20 años de experiencia: vehículos seminuevos, de ocasión, Km 0 e importación, búsqueda a la carta y centro de lavado.",
+    "Concesionario de coches en Peñaflor (Sevilla) con más de 20 años de experiencia: vehículos seminuevos, de ocasión, Km 0 e importación y búsqueda a la carta.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
     /\/$/,
     "",
@@ -67,7 +67,6 @@ export const site = {
     ocasion: true,
     km0: true,
     aLaCarta: true,
-    centroLavado: true,
     importacion: true, // figura en el rótulo de la fachada
   },
 
@@ -99,7 +98,6 @@ export const site = {
     heroPoster: "/demo/rs6.webp" as string | null,
     /** Fachada real del concesionario (fuente: jclautomocion.com; 739 px, pedir original en alta). */
     showroomPhoto: "/brand/fachada-jcl.webp" as string | null,
-    washPhoto: null as string | null,
   },
 
   /**

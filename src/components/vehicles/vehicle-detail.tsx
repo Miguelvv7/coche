@@ -181,7 +181,10 @@ export function VehicleDetailView({
                   .map((t, i) => (
                     <span key={i} className="flex items-center gap-3">
                       {i > 0 && (
-                        <span aria-hidden="true" className="h-3.5 w-px bg-white/25" />
+                        <span
+                          aria-hidden="true"
+                          className="h-3.5 w-px bg-white/25"
+                        />
                       )}
                       {t}
                     </span>

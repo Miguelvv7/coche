@@ -91,7 +91,7 @@ Créditos de fotos (licencias libres): Nissan Qashqai — Wikimedia Commons, CC0
 Todo está centralizado en [`src/config/site.ts`](src/config/site.ts): teléfono, WhatsApp, dirección, coordenadas, horario, servicios, logo y material audiovisual. Lo que vale `null` **no se muestra** en la web ni en el JSON-LD.
 
 - **WhatsApp:** número en `site.whatsappNumber`; mensajes en [`src/lib/whatsapp.ts`](src/lib/whatsapp.ts). Todas las URL se generan con `encodeURIComponent`. Nunca se envía nada automáticamente.
-- **Hero con vídeo/foto real:** copia los archivos a `public/media/` y rellena `site.media.heroVideo` / `heroPoster` (y `showroomPhoto`, `washPhoto`).
+- **Hero con vídeo/foto real:** copia los archivos a `public/media/` y rellena `site.media.heroVideo` / `heroPoster` (y `showroomPhoto`).
 - **Servicios opcionales** (financiación, tasación, parte de pago, prueba de conducción): `site.optionalServices`, todos en `false`. No hay simulador de cuotas; si se activa financiación hará falta información legal real (proveedor, TIN, TAE, importe total…).
 
 ## 7. SEO, datos estructurados y AEO
@@ -100,7 +100,7 @@ Todo está centralizado en [`src/config/site.ts`](src/config/site.ts): teléfono
 - `sitemap.xml` dinámico: solo páginas públicas y vehículos **disponibles o reservados**. `robots.txt` bloquea `/admin` y `/api`.
 - JSON-LD: `AutoDealer` (con geo, área de servicio e Instagram), `WebSite`, `BreadcrumbList`, `FAQPage` (preguntas visibles en la portada y en contacto) y `Car`+`Product`+`Offer` por vehículo, con disponibilidad real. **Sin reseñas ni valoraciones inventadas.**
 - Vendidos con `noindex`; borradores y archivados devuelven 404.
-- Redirecciones 308: `/coches` y `/stock` → `/vehiculos`, `/lavado` → `/centro-de-lavado`.
+- Redirecciones 308: `/coches` y `/stock` → `/vehiculos`, `/lavado` y `/centro-de-lavado` → `/` (el centro de lavado se retiró de la web a petición del cliente).
 - Pendiente tras publicar: alta en Google Search Console, enviar el sitemap, validar con la [Prueba de resultados enriquecidos](https://search.google.com/test/rich-results) y enlazar la web desde la ficha de Google Business Profile.
 
 ## 8. Seguridad
@@ -142,9 +142,9 @@ Es una medición de laboratorio en local, sin CDN ni latencia real de servidor: 
 2. ~~Dirección exacta~~ → tomada de su web: Polígono Industrial El Majuelo, Nave 26, 41470 Peñaflor (Sevilla). Email: automocionjcl@gmail.com.
 3. **Horario** de apertura (la web dice "consúltanos el horario").
 4. **Razón social, CIF y domicilio social** para el Aviso legal y la Privacidad. Los textos legales son **borradores** marcados como pendientes de revisión profesional.
-5. **Fotos y vídeos reales en alta resolución**: la foto de la fachada de su web solo tiene 739 px. Faltan fotos del centro de lavado y del interior, y un vídeo para el hero. Sin ellos, la web usa una composición tipográfica (no se han usado imágenes de terceros).
+5. **Fotos y vídeos reales en alta resolución**: la foto de la fachada de su web solo tiene 739 px. Faltan fotos del interior, y un vídeo para el hero. Sin ellos, la web usa una composición tipográfica (no se han usado imágenes de terceros).
 6. **Stock real**: el catálogo arranca vacío y muestra un aviso de "stock en actualización". JCL debe dar de alta sus coches desde el panel.
-7. Confirmar los servicios del centro de lavado y el funcionamiento del servicio a la carta (los textos son genéricos a propósito).
+7. Confirmar el funcionamiento del servicio a la carta (los textos son genéricos a propósito).
 8. Confirmar la zona de influencia (`site.areaServed`).
 
 **Limitaciones técnicas conocidas**
@@ -157,7 +157,7 @@ Es una medición de laboratorio en local, sin CDN ni latencia real de servidor: 
 ```
 src/
   app/
-    (site)/            web pública: portada, vehiculos/, vehiculos/[slug], a-la-carta, centro-de-lavado, sobre-nosotros, contacto, legales
+    (site)/            web pública: portada, vehiculos/, vehiculos/[slug], a-la-carta, sobre-nosotros, contacto, legales
     admin/             panel: login, listado, nuevo, [id], [id]/vista-previa, actions.ts (Server Actions)
     api/admin/upload/  subida de fotos/vídeos
     media/[...path]/   sirve archivos del driver local

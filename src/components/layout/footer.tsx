@@ -13,8 +13,8 @@ export function Footer() {
           <Logo size={64} />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-metal">
             Concesionario en Peñaflor (Sevilla) con más de 20 años de
-            experiencia. Seminuevos, ocasión, Km 0 e importación, búsqueda a la
-            carta y centro de lavado.
+            experiencia. Seminuevos, ocasión, Km 0, importación y búsqueda a la
+            carta.
           </p>
         </div>
 

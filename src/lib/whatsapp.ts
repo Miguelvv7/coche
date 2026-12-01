@@ -6,8 +6,6 @@ export const whatsappMessages = {
     "¡Hola! He visto vuestra web de JCL Automoción y me gustaría recibir más información sobre vuestros vehículos. ¿Podéis ayudarme? ¡Gracias!",
   aLaCarta:
     "¡Hola! Me gustaría que me ayudarais a encontrar un coche a la carta. Os cuento qué vehículo estoy buscando:",
-  lavado:
-    "¡Hola! He visto en vuestra web que tenéis centro de lavado y me gustaría consultar vuestros servicios y disponibilidad. ¡Gracias!",
   vehicle: (name: string, reference?: string | null) =>
     `¡Hola! He visto el ${name} en vuestra web de JCL Automoción. Me interesa y me gustaría saber si sigue disponible. ¿Podéis darme más información? ¡Gracias!` +
     (reference ? ` (Ref. ${reference})` : ""),

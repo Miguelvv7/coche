@@ -26,10 +26,6 @@ export function faqItems() {
       a: "Todos los vehículos publicados aparecen en la sección «Vehículos» con su estado actualizado (disponible, reservado o vendido), precio, año, kilómetros, combustible y cambio.",
     },
     {
-      q: "¿Tenéis centro de lavado?",
-      a: "Sí, en nuestras mismas instalaciones de Peñaflor. Consúltanos servicios y disponibilidad por WhatsApp o teléfono.",
-    },
-    {
       q: "¿Cómo puedo contactar con JCL Automoción?",
       a: `Por teléfono o WhatsApp en el ${site.phone.display}, por email en ${site.email}, o por Instagram (@jcl_automocion).`,
     },
@@ -59,7 +55,10 @@ export function Faq() {
             >
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.05rem] [&::-webkit-details-marker]:hidden">
                 <h3 className="font-semibold">{it.q}</h3>
-                <span aria-hidden="true" className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-white/5 transition-colors group-open:bg-red">
+                <span
+                  aria-hidden="true"
+                  className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-white/5 transition-colors group-open:bg-red"
+                >
                   <span className="absolute h-[1.5px] w-3.5 bg-paper" />
                   <span className="absolute h-[1.5px] w-3.5 rotate-90 bg-paper transition-transform group-open:rotate-0" />
                 </span>

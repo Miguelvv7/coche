@@ -19,7 +19,11 @@ export default function VehiclesPage() {
         <SectionHeading
           as="h1"
           eyebrow="Peñaflor, Sevilla"
-          title={<>Vehículos <span className="text-red-hi">en venta</span></>}
+          title={
+            <>
+              Vehículos <span className="text-red-hi">en venta</span>
+            </>
+          }
         >
           <p>
             Seminuevos, ocasión y Km 0. Filtra, compara, guarda tus favoritos y

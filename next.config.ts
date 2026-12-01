@@ -46,7 +46,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/coches", destination: "/vehiculos", permanent: true },
       { source: "/stock", destination: "/vehiculos", permanent: true },
-      { source: "/lavado", destination: "/centro-de-lavado", permanent: true },
+      // El centro de lavado ya no forma parte de la web
+      { source: "/lavado", destination: "/", permanent: true },
+      { source: "/centro-de-lavado", destination: "/", permanent: true },
     ];
   },
 };

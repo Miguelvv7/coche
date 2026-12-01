@@ -75,10 +75,6 @@ export function dealerJsonLd() {
           name: "Búsqueda de vehículos a la carta",
         },
       },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Centro de lavado" },
-      },
     ],
   };
 }
