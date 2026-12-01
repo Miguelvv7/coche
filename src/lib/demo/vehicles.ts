@@ -3,10 +3,10 @@ import type { Vehicle } from "@/lib/vehicles/types";
 /**
  * MODO DEMOSTRACIÓN — vehículos de EJEMPLO para enseñar la web antes de tener stock real.
  *
- *  - Solo se muestran si DEMO_VEHICLES=1 (apagado por defecto).
+ *  - Por defecto se muestran el RS 6 y el M4; con DEMO_VEHICLES=0 desaparecen todos.
  *  - Cada tarjeta y ficha lleva la etiqueta «Ejemplo» y un aviso de que no está a la venta.
  *  - No entran en el sitemap ni en los datos estructurados, y con el modo activo toda la web es noindex.
- *  - NUNCA activar en la web pública de JCL.
+ *  - Desactivar (DEMO_VEHICLES=0) en cuanto la web tenga stock real.
  *
  * Créditos de las fotos (licencias libres):
  *  - Nissan Qashqai: Wikimedia Commons, «Nissan Qashqai, 2021, in Nissan Global HQ Gallery», CC0.
@@ -321,10 +321,14 @@ export const demoVehicles: Vehicle[] = [
 ];
 
 /**
+ * Sin DEMO_VEHICLES → se muestran el Audi RS 6 y el BMW M4 de ejemplo (versión de presentación).
+ * DEMO_VEHICLES=0 → ningún ejemplo (usar cuando se publique el stock real).
  * DEMO_VEHICLES=1 → todos los ejemplos.
  * DEMO_VEHICLES=rs6,m4 → solo esos (nombre de la foto en /public/demo).
  */
-const demoSetting = () => (process.env.DEMO_VEHICLES ?? "").trim();
+const DEFAULT_DEMO = "rs6,m4";
+const demoSetting = () =>
+  (process.env.DEMO_VEHICLES ?? DEFAULT_DEMO).trim();
 
 export function demoEnabled(): boolean {
   const v = demoSetting();
