@@ -105,20 +105,23 @@ export function VehicleDetailView({
 
   return (
     <>
-      <div className="container-x pb-16 pt-24 sm:pt-28 lg:pt-36">
+      <div className="container-x pb-16 pt-[4.5rem] sm:pt-28 lg:pt-36">
         {v.demo && (
           <p
             role="note"
-            className="mb-6 rounded-md border-l-2 border-red bg-graphite px-4 py-3 text-sm text-metal"
+            className="mb-3 rounded-md border-l-2 border-red bg-graphite px-3 py-2 text-xs text-metal sm:mb-6 sm:px-4 sm:py-3 sm:text-sm"
           >
-            <strong className="text-paper">Vehículo de ejemplo.</strong> Esta
-            ficha es una demostración de la web y no corresponde a un coche a la
-            venta.
+            <strong className="text-paper">Vehículo de ejemplo.</strong>{" "}
+            <span className="sm:hidden">No está a la venta.</span>
+            <span className="hidden sm:inline">
+              Esta ficha es una demostración de la web y no corresponde a un
+              coche a la venta.
+            </span>
           </p>
         )}
         <nav
           aria-label="Migas de pan"
-          className="mb-6 font-medium text-[0.8125rem] text-metal"
+          className="mb-6 hidden font-medium sm:block text-[0.8125rem] text-metal"
         >
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -139,7 +142,7 @@ export function VehicleDetailView({
           </ol>
         </nav>
 
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Gallery
               images={v.images}

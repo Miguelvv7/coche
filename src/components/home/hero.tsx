@@ -62,7 +62,7 @@ export async function Hero() {
 
       <div className="lg:grid lg:min-h-[min(100svh,980px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* Foto (arriba en móvil, a la derecha en escritorio) */}
-        <div className="relative h-[56svh] min-h-[360px] lg:order-2 lg:h-auto">
+        <div className="relative h-[74svh] min-h-[440px] lg:order-2 lg:h-auto">
           {/* Lama roja diagonal */}
           <div
             aria-hidden="true"
@@ -72,26 +72,28 @@ export async function Hero() {
             aria-hidden="true"
             className="absolute inset-0 hidden bg-red/40 lg:block [clip-path:polygon(32%_0,34%_0,18%_100%,16%_100%)] [mask-image:linear-gradient(to_bottom,transparent_60px,black_220px)]"
           />
-          <div className="absolute inset-0 lg:[clip-path:polygon(36%_0,100%_0,100%_100%,20%_100%)]">
+          <div className="absolute inset-0 overflow-hidden lg:[clip-path:polygon(36%_0,100%_0,100%_100%,20%_100%)]">
             {photo ? (
-              <Image
-                src={photo}
-                alt={
-                  heroCar
-                    ? `${heroCar.make} ${heroCar.model}`
-                    : "Coche en exposición"
-                }
-                fill
-                priority
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                quality={75}
-                className="object-cover object-[50%_66%] [animation:hero-zoom_1.6s_var(--ease-out-expo)_both]"
-              />
+              <div className="absolute inset-0 origin-[50%_68%] scale-[1.32] sm:scale-110 lg:scale-100">
+                <Image
+                  src={photo}
+                  alt={
+                    heroCar
+                      ? `${heroCar.make} ${heroCar.model}`
+                      : "Coche en exposición"
+                  }
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  quality={75}
+                  className="object-cover object-[50%_58%] lg:object-[50%_66%] [animation:hero-zoom_1.6s_var(--ease-out-expo)_both]"
+                />
+              </div>
             ) : (
               <div className="size-full bg-graphite" />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/60 lg:bg-gradient-to-r lg:from-ink/70 lg:via-transparent lg:to-ink/20" />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/45 lg:bg-gradient-to-r lg:from-ink/70 lg:via-transparent lg:to-ink/20" />
+            <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink via-ink/70 to-transparent lg:h-1/3 lg:via-transparent" />
           </div>
 
           {heroCar && (
@@ -126,7 +128,7 @@ export async function Hero() {
         </div>
 
         {/* Mensaje */}
-        <div className="relative -mt-28 flex flex-col justify-center lg:order-1 lg:mt-0">
+        <div className="relative -mt-36 flex flex-col justify-center lg:order-1 lg:mt-0">
           <div className="px-4 pb-14 sm:px-6 lg:py-36 lg:pl-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))] lg:pr-4">
             <p className="flex items-center gap-3 text-sm font-semibold text-paper/80 reveal-line">
               <span>

@@ -82,11 +82,11 @@ export function Gallery({
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-xl ring-1 ring-white/10">
+      <div className="relative -mx-4 overflow-hidden ring-white/10 sm:mx-0 sm:rounded-xl sm:ring-1">
         <div
           ref={trackRef}
           onScroll={onScroll}
-          className="flex aspect-[4/3] snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-graphite [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex aspect-[4/5] snap-x sm:aspect-[4/3] snap-mandatory overflow-x-auto overscroll-x-contain bg-graphite [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-roledescription="carrusel"
           aria-label={`Fotografías de ${title}`}
         >
