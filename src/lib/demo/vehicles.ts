@@ -281,6 +281,23 @@ export const demoVehicles: Vehicle[] = [
   }),
 ];
 
+/**
+ * DEMO_VEHICLES=1 → todos los ejemplos.
+ * DEMO_VEHICLES=rs6,m4 → solo esos (nombre de la foto en /public/demo).
+ */
+const demoSetting = () => (process.env.DEMO_VEHICLES ?? "").trim();
+
 export function demoEnabled(): boolean {
-  return process.env.DEMO_VEHICLES === "1";
+  const v = demoSetting();
+  return v !== "" && v !== "0";
+}
+
+export function activeDemoVehicles(): Vehicle[] {
+  const v = demoSetting();
+  if (!demoEnabled()) return [];
+  if (v === "1") return demoVehicles;
+  const keys = v.split(",").map((k) => k.trim().toLowerCase());
+  return demoVehicles.filter((d) =>
+    keys.includes(d.images[0]?.path.replace(/^demo\/|\.webp$/g, "") ?? ""),
+  );
 }

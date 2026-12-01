@@ -78,7 +78,7 @@ La URL de un coche se fija la primera vez que se publica (no cambia aunque edite
 
 ## Modo demostración (para enseñar la web)
 
-Con `DEMO_VEHICLES=1` (en `.env.local`) el catálogo muestra 6 **vehículos de ejemplo** ([`src/lib/demo/vehicles.ts`](src/lib/demo/vehicles.ts)) para poder enseñar la web antes de tener stock:
+Con `DEMO_VEHICLES=1` (en `.env.local`) el catálogo muestra los 6 **vehículos de ejemplo** (o solo algunos con `DEMO_VEHICLES=rs6,m4`, el nombre de su foto en `public/demo`) ([`src/lib/demo/vehicles.ts`](src/lib/demo/vehicles.ts)) para poder enseñar la web antes de tener stock:
 
 - Cada tarjeta y ficha lleva la etiqueta **«Ejemplo»** y un aviso de que no está a la venta.
 - No entran en el sitemap ni en los datos estructurados, y con el modo activo **toda la web es `noindex`**.

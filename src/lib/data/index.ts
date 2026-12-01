@@ -8,7 +8,7 @@ import {
 } from "./repository";
 import { localRepository, localStorage } from "./local";
 import { supabaseRepository, supabaseStorage } from "./supabase";
-import { demoEnabled, demoVehicles } from "@/lib/demo/vehicles";
+import { activeDemoVehicles } from "@/lib/demo/vehicles";
 
 export const VEHICLES_TAG = "vehicles";
 
@@ -29,7 +29,7 @@ export async function getPublicVehicles(): Promise<Vehicle[]> {
   const all = await repo().listAll();
   const real = all.filter(isPublic);
   // Modo demostración (DEMO_VEHICLES=1): añade vehículos de EJEMPLO etiquetados.
-  return demoEnabled() ? [...real, ...demoVehicles] : real;
+  return [...real, ...activeDemoVehicles()];
 }
 
 export async function getFeaturedVehicles(limit = 6): Promise<Vehicle[]> {
