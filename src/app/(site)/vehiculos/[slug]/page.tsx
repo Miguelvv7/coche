@@ -11,6 +11,7 @@ import {
   vehicleFullName,
   vehicleName,
 } from "@/lib/vehicles/types";
+import { DetailSkeleton } from "@/components/vehicles/detail-skeleton";
 import { VehicleDetailView } from "@/components/vehicles/vehicle-detail";
 
 export async function generateMetadata({
@@ -69,11 +70,7 @@ async function VehicleDetail({
 export default function VehiclePage(props: PageProps<"/vehiculos/[slug]">) {
   return (
     <>
-      <Suspense
-        fallback={
-          <div className="container-x min-h-[80vh] pt-28" aria-busy="true" />
-        }
-      >
+      <Suspense fallback={<DetailSkeleton />}>
         <VehicleDetail params={props.params} />
       </Suspense>
       <DynamicMarker />

@@ -254,12 +254,12 @@ export function Header({ pathname }: { pathname: string | null }) {
         aria-modal="true"
         aria-label="Menú"
         hidden={!open}
-        className="fixed inset-0 z-30 bg-ink pt-16 lg:hidden"
+        className="fixed inset-0 z-[35] overflow-y-auto overscroll-contain bg-ink pt-16 lg:hidden"
         style={{ animation: open ? "fade-in .35s ease both" : undefined }}
       >
         <nav
           aria-label="Principal móvil"
-          className="container-x flex h-full flex-col justify-between pb-8 pt-8"
+          className="container-x flex min-h-full flex-col justify-between gap-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4"
         >
           <ul className="space-y-1">
             {mainNav.map((item, i) => (
@@ -268,7 +268,7 @@ export function Header({ pathname }: { pathname: string | null }) {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline border-b border-white/10 py-4 text-2xl font-semibold text-paper aria-[current=page]:text-red"
+                  className="flex items-baseline display border-b border-white/10 py-3 text-[2.4rem] text-paper aria-[current=page]:text-red-hi"
                   style={{
                     animation: open
                       ? `rise .7s var(--ease-out-expo) ${0.04 * i}s both`

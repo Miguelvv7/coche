@@ -82,6 +82,10 @@ function Slide({
     >
       <div
         ref={trackRef}
+        // Enfocable para poder pasar las fotos con las flechas del teclado
+        tabIndex={0}
+        role="group"
+        aria-label={`Fotos de ${name}`}
         onClick={onTap}
         onScroll={(e) =>
           setPhoto(

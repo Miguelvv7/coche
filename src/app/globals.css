@@ -64,7 +64,8 @@ body {
   font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-red-hi);
+  /* Algo más claro que red-hi: texto pequeño con contraste AA sobre negro */
+  color: #ee4e5b;
 }
 
 @utility container-x {

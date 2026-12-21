@@ -98,8 +98,8 @@ export function matchVehicles(vehicles: Vehicle[], a: Answers): Match[] {
       if (a.energy && energyMatches(v, a.energy)) met.push(fuelLabel[v.fuel]);
       return { vehicle: v, met, asked };
     })
-    // Si solo cumple el presupuesto habiendo pedido más cosas, no es una recomendación.
-    .filter((m) => asked === 0 || m.met.length * 2 >= asked)
+    // Para decir que «encaja» tiene que cumplir más de la mitad de lo que se ha pedido.
+    .filter((m) => asked === 0 || m.met.length * 2 > asked)
     .sort(
       (x, y) =>
         y.met.length - x.met.length ||

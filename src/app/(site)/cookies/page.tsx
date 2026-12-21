@@ -32,11 +32,6 @@ export default function CookiesPage() {
         </p>
         <ul>
           <li>
-            <strong>sessionStorage «jcl-intro-seen»</strong>: recuerda durante
-            la sesión que ya has visto la animación de entrada. Se borra al
-            cerrar el navegador.
-          </li>
-          <li>
             <strong>
               localStorage «jcl-favoritos», «jcl-comparar» y «jcl-vistos»
             </strong>

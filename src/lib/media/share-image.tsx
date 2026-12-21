@@ -131,6 +131,50 @@ function Overlay({ v, format }: { v: Vehicle; format: ShareFormat }) {
   );
 }
 
+/** Foto de fondo. En vertical, una foto apaisada va casi entera sobre una copia desenfocada. */
+async function background(
+  photo: Buffer | null,
+  width: number,
+  height: number,
+  story: boolean,
+): Promise<Buffer> {
+  if (!photo)
+    return sharp({
+      create: { width, height, channels: 3, background: "#121212" },
+    })
+      .png()
+      .toBuffer();
+  const meta = await sharp(photo).metadata();
+  if (!story || meta.height >= meta.width)
+    return sharp(photo).resize(width, height, { fit: "cover" }).toBuffer();
+  const top = 400;
+  const [backdrop, front] = await Promise.all([
+    sharp(photo)
+      .resize(width / 4, height / 4, { fit: "cover" })
+      .blur(12)
+      .modulate({ brightness: 0.55 })
+      .resize(width, height)
+      .toBuffer(),
+    sharp(photo)
+      .resize(width, 900, { fit: "cover" })
+      .ensureAlpha()
+      // Funde los bordes de arriba y abajo con el fondo
+      .composite([
+        {
+          input: Buffer.from(
+            `<svg width="${width}" height="900"><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-opacity="0"/><stop offset=".14"/><stop offset=".86"/><stop offset="1" stop-opacity="0"/></linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+          ),
+          blend: "dest-in",
+        },
+      ])
+      .png()
+      .toBuffer(),
+  ]);
+  return sharp(backdrop)
+    .composite([{ input: front, top, left: 0 }])
+    .toBuffer();
+}
+
 export async function renderShareImage(
   v: Vehicle,
   format: ShareFormat,
@@ -154,20 +198,16 @@ export async function renderShareImage(
       },
     ],
   });
-  const base = photo
-    ? sharp(photo).resize(width, height, { fit: "cover", position: "centre" })
-    : sharp({
-        create: { width, height, channels: 3, background: "#121212" },
-      });
+  const base = await background(photo, width, height, story);
   return (
-    base
+    sharp(base)
       .composite([
         { input: Buffer.from(await overlay.arrayBuffer()) },
         {
           input: await sharp(logo)
             .resize({ width: story ? 420 : 210 })
             .toBuffer(),
-          top: story ? 260 : 32,
+          top: story ? 150 : 32,
           left: story ? 330 : 48,
         },
       ])

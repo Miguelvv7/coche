@@ -68,8 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      // El preloader añade una clase a <html> antes de hidratar (evita parpadeos)
-      suppressHydrationWarning
       className={`${geistSans.variable} ${displayFont.variable} antialiased`}
     >
       <body className="min-h-dvh flex flex-col">{children}</body>
