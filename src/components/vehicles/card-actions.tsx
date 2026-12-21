@@ -1,25 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useFavorites } from "./favorites";
+import { Compare, Heart, Share } from "@/components/ui/icons";
+import { useCompare, useFavorites } from "./saved";
 
-const btn =
-  "relative z-10 inline-flex size-10 items-center justify-center rounded-md bg-ink/60 text-white shadow-sm ring-1 ring-white/15 backdrop-blur transition hover:bg-ink/85 hover:ring-white/40 active:scale-95";
-
-/** Compartir (menú nativo del móvil o copiar enlace) y guardar en favoritos. */
-export function CardActions({
-  id,
-  title,
-  path,
-}: {
-  id: string;
-  title: string;
-  path: string;
-}) {
-  const { has, toggle } = useFavorites();
+/** Menú nativo de compartir del móvil o, si no existe, copia el enlace. */
+export function useShare(title: string, path: string) {
   const [copied, setCopied] = useState(false);
-  const fav = has(id);
-
   const share = async () => {
     const url = new URL(path, window.location.origin).toString();
     try {
@@ -34,55 +21,81 @@ export function CardActions({
       /* el usuario canceló */
     }
   };
+  return { share, copied };
+}
 
+const overlayBtn =
+  "relative z-10 inline-flex size-11 items-center justify-center rounded-full bg-ink/65 text-white ring-1 ring-white/15 transition hover:bg-ink/85 hover:ring-white/40 active:scale-90 aria-pressed:bg-red aria-pressed:ring-red";
+
+/** Botones sobre la foto de la tarjeta: guardar y comparar. */
+export function CardActions({ id, title }: { id: string; title: string }) {
+  const favorites = useFavorites();
+  const compare = useCompare();
+  const fav = favorites.has(id);
+  const comparing = compare.has(id);
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-col gap-2">
       <button
         type="button"
-        onClick={share}
-        className={btn}
-        aria-label={`Compartir ${title}`}
+        onClick={() => favorites.toggle(id)}
+        className={overlayBtn}
+        aria-pressed={fav}
+        aria-label={`Guardar ${title}`}
       >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-[18px]"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          aria-hidden="true"
-        >
-          <circle cx="18" cy="5" r="2.5" />
-          <circle cx="6" cy="12" r="2.5" />
-          <circle cx="18" cy="19" r="2.5" />
-          <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" />
-        </svg>
-        {copied && (
-          <span
-            role="status"
-            className="absolute -bottom-8 right-0 whitespace-nowrap bg-ink px-2 py-1 text-[0.7rem] text-white"
-          >
-            Enlace copiado
-          </span>
-        )}
+        <Heart filled={fav} />
       </button>
       <button
         type="button"
-        onClick={() => toggle(id)}
-        className={btn}
-        aria-pressed={fav}
-        aria-label={
-          fav ? `Quitar ${title} de favoritos` : `Guardar ${title} en favoritos`
-        }
+        onClick={() => compare.toggle(id)}
+        disabled={!comparing && compare.full}
+        className={`${overlayBtn} disabled:opacity-40`}
+        aria-pressed={comparing}
+        aria-label={`Comparar ${title}`}
       >
-        <svg
-          viewBox="0 0 24 24"
-          className={`size-[18px] transition ${fav ? "scale-110 fill-red stroke-red" : "fill-none"}`}
-          stroke="currentColor"
-          strokeWidth="1.8"
-          aria-hidden="true"
-        >
-          <path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.2 11C19 15.6 12 20 12 20Z" />
-        </svg>
+        <Compare />
+      </button>
+    </div>
+  );
+}
+
+/** Botones con texto para la ficha: guardar, comparar y compartir. */
+export function DetailActions({
+  id,
+  title,
+  path,
+}: {
+  id: string;
+  title: string;
+  path: string;
+}) {
+  const favorites = useFavorites();
+  const compare = useCompare();
+  const { share, copied } = useShare(title, path);
+  const fav = favorites.has(id);
+  const comparing = compare.has(id);
+  const cls =
+    "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg bg-white/[.06] text-xs font-medium text-paper/80 transition active:scale-95 hover:bg-white/10 aria-pressed:text-red-hi disabled:opacity-40";
+  return (
+    <div className="grid grid-cols-3 gap-2">
+      <button
+        type="button"
+        className={cls}
+        aria-pressed={fav}
+        onClick={() => favorites.toggle(id)}
+      >
+        <Heart filled={fav} /> {fav ? "Guardado" : "Guardar"}
+      </button>
+      <button
+        type="button"
+        className={cls}
+        aria-pressed={comparing}
+        disabled={!comparing && compare.full}
+        onClick={() => compare.toggle(id)}
+      >
+        <Compare /> {comparing ? "Comparando" : "Comparar"}
+      </button>
+      <button type="button" className={cls} onClick={share}>
+        <Share /> {copied ? "Enlace copiado" : "Compartir"}
       </button>
     </div>
   );

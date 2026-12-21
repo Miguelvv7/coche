@@ -1,8 +1,10 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatKm, formatPrice } from "@/lib/vehicles/format";
 import {
   categoryLabel,
+  envLabelText,
   fuelLabel,
   statusLabel,
   transmissionLabel,
@@ -18,131 +20,160 @@ const statusTone: Record<Vehicle["status"], string> = {
   proximamente: "bg-white/90 text-ink",
 };
 
-/** Tarjeta de vehículo oscura: foto grande, marca y modelo, datos clave y precio en rojo. */
+const tag = "rounded px-2 py-1 text-xs font-semibold leading-none";
+
+/**
+ * Tarjeta de vehículo: la foto manda y el nombre y el precio van sobre ella.
+ *  - `compact`: versión pequeña para la cuadrícula de dos columnas en móvil.
+ *  - `morph`: la foto se transforma en la portada de la ficha al entrar. Solo puede haber
+ *    una tarjeta con `morph` por coche y página.
+ */
 export function VehicleCard({
   v,
   priority = false,
+  compact = false,
+  morph = true,
+  sizes = "(min-width: 1280px) 28vw, (min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw",
 }: {
   v: Vehicle;
   priority?: boolean;
+  compact?: boolean;
+  morph?: boolean;
+  sizes?: string;
 }) {
   const cover = v.images[0];
   const sold = v.status === "vendido";
   const name = vehicleFullName(v);
-  const href = `/vehiculos/${v.slug}`;
   const discounted =
     v.previousPrice != null &&
     v.price != null &&
     v.previousPrice > v.price &&
     !sold;
 
-  return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-graphite text-paper ring-1 ring-white/10 transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(0,0,0,.9)] hover:ring-white/20">
-      <div className="relative aspect-[4/3] overflow-hidden bg-anthracite">
-        {cover ? (
-          <Image
-            src={cover.url}
-            alt={cover.alt || `${name} ${v.year}`}
-            fill
-            priority={priority}
-            sizes="(min-width: 1536px) 28vw, (min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw"
-            className={`object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.05] ${
-              sold ? "grayscale" : ""
-            }`}
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center font-medium text-xs text-white/40">
-            Fotos próximamente
-          </div>
-        )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-graphite/80 to-transparent" />
+  const photo = cover ? (
+    <Image
+      src={cover.url}
+      alt={cover.alt || `${name} ${v.year}`}
+      fill
+      priority={priority}
+      sizes={compact ? "50vw" : sizes}
+      className={`object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] ${
+        sold ? "grayscale" : ""
+      }`}
+    />
+  ) : (
+    <div className="flex h-full items-center justify-center text-xs font-medium text-white/40">
+      Fotos próximamente
+    </div>
+  );
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-graphite text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/25">
+      <div
+        className={`relative overflow-hidden bg-anthracite ${compact ? "aspect-square" : "aspect-[1/1.08]"}`}
+      >
+        {morph ? (
+          <ViewTransition name={`coche-${v.id}`} share="morph" default="none">
+            <div className="absolute inset-0">{photo}</div>
+          </ViewTransition>
+        ) : (
+          photo
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
+        />
+
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 pr-16">
           {v.status !== "disponible" && (
-            <span
-              className={`rounded-md px-2.5 py-1 text-[0.8125rem] font-medium shadow-sm ${statusTone[v.status]}`}
-            >
+            <span className={`${tag} ${statusTone[v.status]}`}>
               {statusLabel[v.status]}
             </span>
           )}
           {discounted && (
-            <span className="rounded-md bg-red px-2.5 py-1 font-medium text-[0.8125rem] text-white shadow-sm">
-              Rebajado
-            </span>
+            <span className={`${tag} bg-red text-white`}>Rebajado</span>
           )}
           {v.demo && (
-            <span className="rounded-md bg-ink/80 px-2.5 py-1 font-medium text-[0.8125rem] text-white shadow-sm backdrop-blur">
-              Ejemplo
-            </span>
+            <span className={`${tag} bg-ink/80 text-white`}>Ejemplo</span>
           )}
         </div>
-        <div className="absolute right-3 top-3">
-          <CardActions id={v.id} title={name} path={href} />
-        </div>
-      </div>
+        {!compact && (
+          <div className="absolute right-3 top-3">
+            <CardActions id={v.id} title={name} />
+          </div>
+        )}
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-bold leading-tight tracking-tight text-white">
-          <Link
-            href={href}
-            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+        <div
+          className={`absolute inset-x-0 bottom-0 ${compact ? "p-3" : "p-4 sm:p-5"}`}
+        >
+          <h3
+            className={`display text-white ${compact ? "text-2xl" : "text-[2.5rem]"}`}
           >
-            {v.make} {v.model}
-          </Link>
-        </h3>
-        <p className="mt-1 line-clamp-1 text-sm text-paper/50">
-          {v.version || categoryLabel[v.category]}
-        </p>
-
-        <dl className="mt-4 flex flex-wrap gap-1.5 text-[0.8125rem] text-paper/70">
-          {[
-            ["Año", String(v.year)],
-            ["Kilómetros", formatKm(v.km)],
-            ["Combustible", fuelLabel[v.fuel]],
-            ["Cambio", transmissionLabel[v.transmission]],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-md bg-white/[.06] px-2 py-1">
-              <dt className="sr-only">{label}</dt>
-              <dd className="whitespace-nowrap">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-auto flex items-end justify-between gap-4 pt-5">
-          <p className="flex flex-col">
-            {discounted && (
-              <span className="text-sm font-medium text-paper/40 line-through">
+            <Link
+              href={`/vehiculos/${v.slug}`}
+              // Precarga la ficha completa: se abre al instante y la foto se transforma
+              prefetch
+              className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-red-hi"
+            >
+              {v.make} {v.model}
+            </Link>
+          </h3>
+          {!compact && (
+            <p className="mt-1.5 line-clamp-1 text-sm text-white/70">
+              {v.version || categoryLabel[v.category]}
+            </p>
+          )}
+          <p
+            className={`flex flex-wrap items-baseline gap-x-2 ${compact ? "mt-1" : "mt-3"}`}
+          >
+            <span className="sr-only">Precio: </span>
+            <span
+              className={`font-bold tracking-tight ${compact ? "text-base" : "text-[1.65rem] leading-none"} ${sold ? "text-white/50 line-through" : "text-white"}`}
+            >
+              {formatPrice(v.price)}
+            </span>
+            {discounted && !compact && (
+              <span className="text-sm text-white/60 line-through">
                 <span className="sr-only">Antes: </span>
                 {formatPrice(v.previousPrice)}
               </span>
             )}
-            <span>
-              <span className="sr-only">Precio: </span>
-              <span
-                className={`text-[1.6rem] font-bold leading-none tracking-tight ${sold ? "text-paper/35 line-through" : "text-red-hi"}`}
-              >
-                {formatPrice(v.price)}
-              </span>
-            </span>
           </p>
-          <span
-            aria-hidden="true"
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-white/[.07] text-white ring-1 ring-white/10 transition-colors group-hover:bg-red group-hover:ring-red"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
         </div>
       </div>
+
+      {compact ? (
+        <p className="px-3 py-2.5 text-xs text-paper/65">
+          {v.year}, {formatKm(v.km)}
+        </p>
+      ) : (
+        <dl className="grid grid-cols-[auto_1fr_auto_auto] text-[0.8125rem] text-paper/80">
+          {[
+            ["Año", String(v.year)],
+            ["Kilómetros", formatKm(v.km)],
+            [
+              "Combustible",
+              v.envLabel && v.envLabel !== "sin_etiqueta"
+                ? `${fuelLabel[v.fuel]} ${envLabelText[v.envLabel]}`
+                : fuelLabel[v.fuel],
+            ],
+            [
+              "Cambio",
+              v.transmission === "automatico"
+                ? "Auto."
+                : transmissionLabel[v.transmission],
+            ],
+          ].map(([label, value]) => (
+            <div
+              key={label}
+              className="border-l border-white/10 px-2.5 py-3.5 text-center first:border-l-0 sm:px-3"
+            >
+              <dt className="sr-only">{label}</dt>
+              <dd className="truncate">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </article>
   );
 }

@@ -26,7 +26,13 @@ import {
 import { JsonLd } from "@/components/ui/json-ld";
 import { Gallery } from "./gallery";
 import { StatusBadge } from "./status-badge";
+import { toLite } from "@/lib/vehicles/lite";
+import { parseLitres } from "@/lib/vehicles/consumption";
+import { DetailActions } from "./card-actions";
+import { FuelCost } from "./fuel-cost";
+import { TrackView } from "./track-view";
 import { VehicleCard } from "./vehicle-card";
+import { VisitPlanner } from "./visit-planner";
 
 function Spec({
   label,
@@ -89,6 +95,11 @@ function ContactCta({ v }: { v: Vehicle }) {
       >
         <Phone className="size-5" /> Llamar al {site.phone.display}
       </a>
+      <VisitPlanner
+        car={vehicleName(v)}
+        label="Ir a verlo a Peñaflor"
+        className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border border-white/25 text-sm font-semibold transition-colors hover:border-white hover:bg-white/5"
+      />
     </div>
   );
 }
@@ -102,10 +113,12 @@ export function VehicleDetailView({
 }) {
   const name = vehicleFullName(v);
   const sold = v.status === "vendido";
+  const litres = parseLitres(v.consumption);
 
   return (
     <>
-      <div className="container-x pb-16 pt-[4.5rem] sm:pt-28 lg:pt-36">
+      <TrackView id={v.id} />
+      <div className="container-x pb-16 pt-16 sm:pt-28 lg:pt-36">
         {v.demo && (
           <p
             role="note"
@@ -143,8 +156,9 @@ export function VehicleDetailView({
         </nav>
 
         <div className="grid gap-8 sm:gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Gallery
+              id={v.id}
               images={v.images}
               video={v.video}
               title={name}
@@ -152,7 +166,7 @@ export function VehicleDetailView({
             />
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={v.status} />
@@ -170,32 +184,17 @@ export function VehicleDetailView({
                   </span>
                 )}
               </div>
-              <h1 className="display mt-6 text-[clamp(2.2rem,4.8vw,3.4rem)] text-white">
+              <h1 className="display mt-5 text-[clamp(4rem,17vw,6rem)] !leading-[0.84] text-white lg:text-[5.25rem]">
                 {v.make} {v.model}
               </h1>
-              <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] text-paper/65">
-                {[
-                  v.version,
-                  categoryLabel[v.category],
-                  v.powerCv ? `${v.powerCv} CV` : null,
-                  transmissionLabel[v.transmission],
-                ]
+              <p className="mt-3 leading-relaxed text-paper/65">
+                {[v.version, v.powerCv ? `${v.powerCv} CV` : null]
                   .filter(Boolean)
-                  .map((t, i) => (
-                    <span key={i} className="flex items-center gap-3">
-                      {i > 0 && (
-                        <span
-                          aria-hidden="true"
-                          className="h-3.5 w-px bg-white/25"
-                        />
-                      )}
-                      {t}
-                    </span>
-                  ))}
+                  .join(", ")}
               </p>
 
               <p
-                className={`mt-6 text-[clamp(2.4rem,4vw,3rem)] font-bold leading-none tracking-tight ${sold ? "text-mute line-through" : "text-red-hi"}`}
+                className={`mt-5 text-[2.6rem] font-bold leading-none tracking-tight ${sold ? "text-mute line-through" : "text-white"}`}
               >
                 <span className="sr-only">Precio: </span>
                 {formatPrice(v.price)}
@@ -235,7 +234,14 @@ export function VehicleDetailView({
                 ))}
               </dl>
 
-              <div className="mt-8 hidden lg:block">
+              <div className="mt-6">
+                <DetailActions
+                  id={v.id}
+                  title={name}
+                  path={`/vehiculos/${v.slug}`}
+                />
+              </div>
+              <div className="mt-3 lg:mt-6">
                 <ContactCta v={v} />
               </div>
             </div>
@@ -247,7 +253,7 @@ export function VehicleDetailView({
             aria-labelledby="specs"
             className="rounded-xl border border-white/10 bg-graphite p-6 sm:p-7 lg:col-span-5"
           >
-            <h2 id="specs" className="display text-xl">
+            <h2 id="specs" className="display text-[2rem]">
               Especificaciones
             </h2>
             <dl className="mt-4">
@@ -285,10 +291,10 @@ export function VehicleDetailView({
             </dl>
           </section>
 
-          <div className="space-y-12 lg:col-span-6 lg:col-start-7">
+          <div className="min-w-0 space-y-12 lg:col-span-6 lg:col-start-7">
             {v.description && (
               <section aria-labelledby="desc">
-                <h2 id="desc" className="display text-2xl">
+                <h2 id="desc" className="display text-[2.5rem]">
                   Descripción
                 </h2>
                 <div className="mt-6 whitespace-pre-line leading-relaxed text-paper/85">
@@ -298,7 +304,7 @@ export function VehicleDetailView({
             )}
             {v.equipment.length > 0 && (
               <section aria-labelledby="equip">
-                <h2 id="equip" className="display text-2xl">
+                <h2 id="equip" className="display text-[2.5rem]">
                   Equipamiento
                 </h2>
                 <ul className="mt-6 grid gap-x-6 sm:grid-cols-2">
@@ -319,7 +325,7 @@ export function VehicleDetailView({
             )}
             {v.history && (
               <section aria-labelledby="hist">
-                <h2 id="hist" className="display text-2xl">
+                <h2 id="hist" className="display text-[2.5rem]">
                   Historial y mantenimiento
                 </h2>
                 <p className="mt-6 whitespace-pre-line leading-relaxed text-paper/85">
@@ -327,18 +333,19 @@ export function VehicleDetailView({
                 </p>
               </section>
             )}
+            {litres && !sold && <FuelCost litres={litres} />}
           </div>
         </div>
 
         {related.length > 0 && (
           <section
             aria-labelledby="related"
-            className="mt-24 border-t border-white/10 pt-16"
+            className="mt-16 border-t border-white/10 pt-12"
           >
             <div className="mb-10 flex items-end justify-between gap-6">
               <h2
                 id="related"
-                className="display text-[clamp(1.75rem,4vw,2.5rem)]"
+                className="display text-[clamp(2.8rem,6vw,4rem)]"
               >
                 Otros vehículos
               </h2>
@@ -352,7 +359,7 @@ export function VehicleDetailView({
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <li key={r.id}>
-                  <VehicleCard v={r} />
+                  <VehicleCard v={toLite(r)} />
                 </li>
               ))}
             </ul>
@@ -380,14 +387,23 @@ export function VehicleDetailView({
               Ver stock
             </Link>
           ) : (
-            <a
-              href={whatsappUrl(whatsappMessages.vehicle(name, v.reference))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-12 items-center gap-2 rounded-md bg-red px-4 font-semibold text-[0.8125rem] text-white"
-            >
-              <WhatsApp /> Me interesa
-            </a>
+            <>
+              <a
+                href={telUrl}
+                aria-label={`Llamar al ${site.phone.display}`}
+                className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg ring-1 ring-white/25"
+              >
+                <Phone className="size-5" />
+              </a>
+              <a
+                href={whatsappUrl(whatsappMessages.vehicle(name, v.reference))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 items-center gap-2 rounded-lg bg-red px-5 font-semibold text-white"
+              >
+                <WhatsApp className="size-5" /> Me interesa
+              </a>
+            </>
           )}
         </div>
       </div>

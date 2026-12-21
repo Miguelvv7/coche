@@ -104,6 +104,21 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
+/** Lista de coches de una página de catálogo (solo stock real). */
+export function itemListJsonLd(vehicles: Vehicle[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    numberOfItems: vehicles.length,
+    itemListElement: vehicles.slice(0, 50).map((v, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${site.url}/vehiculos/${v.slug}`,
+      name: `${vehicleFullName(v)} ${v.year}`,
+    })),
+  };
+}
+
 const fuelSchema: Record<Vehicle["fuel"], string> = {
   gasolina: "Gasoline",
   diesel: "Diesel",

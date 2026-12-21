@@ -128,6 +128,40 @@ export function countActiveFilters(f: Filters): number {
   return Object.values(rest).filter((v) => v !== undefined).length;
 }
 
+/** Resume los filtros en una frase («Audi, hasta 20.000 €, diésel») para pedir un aviso por WhatsApp. */
+export function describeFilters(f: Filters): string {
+  const n = (x: number) => x.toLocaleString("es-ES", { useGrouping: "always" });
+  const range = (
+    min: number | undefined,
+    max: number | undefined,
+    unit: string,
+    fmt: (x: number) => string = n,
+  ) =>
+    min !== undefined && max !== undefined
+      ? `de ${fmt(min)} a ${fmt(max)}${unit}`
+      : min !== undefined
+        ? `desde ${fmt(min)}${unit}`
+        : max !== undefined
+          ? `hasta ${fmt(max)}${unit}`
+          : null;
+  return [
+    f.q?.trim(),
+    [f.make, f.model].filter(Boolean).join(" "),
+    f.category ? categoryLabel[f.category] : null,
+    range(f.priceMin, f.priceMax, " €"),
+    range(f.kmMin, f.kmMax, " km"),
+    range(f.yearMin, f.yearMax, "", (y) => `el año ${y}`),
+    range(f.powerMin, f.powerMax, " CV"),
+    f.seats ? `${f.seats} plazas` : null,
+    f.fuel ? fuelLabel[f.fuel].toLowerCase() : null,
+    f.transmission
+      ? `cambio ${transmissionLabel[f.transmission].toLowerCase()}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
 const eq = (a: string, b: string) =>
   a.localeCompare(b, "es", { sensitivity: "base" }) === 0;
 

@@ -35,9 +35,11 @@ export async function loginAction(
         "El panel no está configurado. Revisa las variables de entorno (README).",
     };
   const h = await headers();
+  // El primer valor de X-Forwarded-For lo puede falsificar el cliente: se usa la IP
+  // que añade nuestro propio proxy (x-real-ip o el último salto).
   const ip =
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    h.get("x-real-ip") ||
+    h.get("x-real-ip")?.trim() ||
+    h.get("x-forwarded-for")?.split(",").at(-1)?.trim() ||
     "local";
   const key = `login:${ip}`;
   const rl = rateLimit(key, 5, 15 * 60_000);

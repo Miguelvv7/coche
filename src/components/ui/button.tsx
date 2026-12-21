@@ -12,7 +12,7 @@ const styles: Record<Variant, string> = {
 };
 
 const base =
-  "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-6 text-[0.95rem] font-semibold transition-[background-color,border-color,color] duration-200";
+  "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 text-[0.95rem] font-semibold transition-[background-color,border-color,color] duration-200";
 
 type Props = {
   href: string;

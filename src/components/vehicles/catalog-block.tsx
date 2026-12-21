@@ -1,13 +1,22 @@
 import { Suspense } from "react";
 import { getPublicVehicles } from "@/lib/data";
+import { toLite } from "@/lib/vehicles/lite";
+import type { Vehicle } from "@/lib/vehicles/types";
 import { applyFilters } from "@/lib/vehicles/filters";
 import { Catalog } from "./catalog";
 import { EmptyStock } from "./empty-stock";
 import { VehicleCard } from "./vehicle-card";
 
-/** Catálogo completo (filtros + ordenación + tarjetas). Se usa en la portada y en /vehiculos. */
-export async function CatalogBlock() {
-  const vehicles = await getPublicVehicles();
+/** Catálogo (filtros + ordenación + tarjetas). */
+export async function CatalogBlock({
+  only,
+}: {
+  /** Limita el catálogo (páginas por marca o tipo). */
+  only?: (v: Vehicle) => boolean;
+}) {
+  const vehicles = (await getPublicVehicles())
+    .filter(only ?? (() => true))
+    .map((v) => toLite(v));
   if (vehicles.length === 0)
     return (
       <div className="bg-ink text-paper">

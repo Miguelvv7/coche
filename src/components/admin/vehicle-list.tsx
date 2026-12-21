@@ -126,6 +126,14 @@ function Row({ v }: { v: Vehicle }) {
             Ver ficha
           </Link>
         )}
+        <Link href={`/admin/vehiculos/${v.id}/cartel`} className={btn.small}>
+          Cartel con QR
+        </Link>
+        {cover && (
+          <a href={`/api/admin/historia/${v.id}`} className={btn.small}>
+            Imagen para Instagram
+          </a>
+        )}
         <button
           type="button"
           disabled={pending}

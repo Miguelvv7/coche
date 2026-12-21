@@ -114,3 +114,60 @@ export const Chat = ({ className = "size-5" }: P) => (
     <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z" />
   </svg>
 );
+export const Heart = ({
+  className = "size-5",
+  filled = false,
+}: P & { filled?: boolean }) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    aria-hidden="true"
+    {...base}
+    fill={filled ? "currentColor" : "none"}
+  >
+    <path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.2 11C19 15.6 12 20 12 20Z" />
+  </svg>
+);
+export const Share = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="M12 15V4M8 7.5 12 3.5l4 4M6 11.5H5v8.5h14v-8.5h-1" />
+  </svg>
+);
+export const Compare = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="M4 5h6v14H4zM14 5h6v14h-6zM4 12h6M14 9h6" />
+  </svg>
+);
+export const Home = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="m4 11 8-7 8 7v9h-5.5v-5.5h-5V20H4z" />
+  </svg>
+);
+export const Car = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="M3 17v-4.5L5.5 7A2 2 0 0 1 7.3 6h9.4a2 2 0 0 1 1.8 1L21 12.5V17zM3.5 12h17M5 17v2M19 17v2" />
+    <path d="M6.5 14.5h1.5M16 14.5h1.5" />
+  </svg>
+);
+/** Dos pantallas apiladas con una flecha de avance: «Descubrir». */
+export const Swipe = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <rect x="5.5" y="6" width="13" height="15" rx="2.5" />
+    <path d="M8 3h8M10.5 10.5v6l4.5-3z" />
+  </svg>
+);
+export const Check = ({ className = "size-4" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+);
+export const Grid = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+  </svg>
+);
+export const Rows = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="M4 4h16v7H4zM4 13h16v7H4z" />
+  </svg>
+);

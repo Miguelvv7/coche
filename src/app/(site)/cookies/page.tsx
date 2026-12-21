@@ -37,6 +37,14 @@ export default function CookiesPage() {
             cerrar el navegador.
           </li>
           <li>
+            <strong>
+              localStorage «jcl-favoritos», «jcl-comparar» y «jcl-vistos»
+            </strong>
+            : guardan en tu navegador los coches que marcas, los que comparas y
+            los últimos que has visto. No nos llegan a nosotros; puedes borrarlos
+            desde los ajustes del navegador.
+          </li>
+          <li>
             <strong>Cookie «jcl_admin»</strong>: solo para el personal
             autorizado que accede al panel de administración (sesión segura).
           </li>

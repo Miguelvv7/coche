@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { signToken, verifyToken } from "./token";
 
-export const SESSION_COOKIE = "jcl_admin";
+/** Con el prefijo __Host- el navegador exige HTTPS y ningún subdominio puede sobrescribir la cookie. */
+export const SESSION_COOKIE =
+  process.env.NODE_ENV === "production" ? "__Host-jcl_admin" : "jcl_admin";
 const SESSION_HOURS = 8;
 
 function secret(): string {
@@ -41,7 +43,13 @@ export async function createSession(email: string) {
 }
 
 export async function destroySession() {
-  (await cookies()).delete(SESSION_COOKIE);
+  (await cookies()).set(SESSION_COOKIE, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
+    maxAge: 0,
+  });
 }
 
 /** Devuelve el email del administrador autenticado o null. */

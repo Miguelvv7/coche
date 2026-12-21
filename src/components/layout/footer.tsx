@@ -102,7 +102,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 pb-24 pt-6 sm:pb-6 sm:pr-24 font-medium text-[0.8125rem] text-mute sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-3 pb-6 pt-6 lg:pr-24 font-medium text-[0.8125rem] text-mute sm:flex-row sm:items-center sm:justify-between">
           <p>© {site.name}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li>

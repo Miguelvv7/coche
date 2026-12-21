@@ -23,10 +23,13 @@ export const site = {
   tagline: "Tu próximo coche empieza aquí.",
   description:
     "Concesionario de coches en Peñaflor (Sevilla) con más de 20 años de experiencia: vehículos seminuevos, de ocasión, Km 0 e importación y búsqueda a la carta.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  ),
+  /** Dominio público. En Vercel, si falta la variable, se usa el dominio de producción del proyecto. */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   locale: "es_ES",
 
   phone: {
@@ -96,6 +99,16 @@ export const site = {
      * usa esta misma foto como portada, el hero muestra su ficha resumida.
      */
     heroPoster: "/demo/rs6.webp" as string | null,
+    /** Proporción (ancho/alto) de la foto del hero. */
+    heroRatio: 1800 / 2696,
+    /**
+     * Centro de cada faro en la foto del hero, en % (x, y). Activa el efecto de encendido.
+     * Con una foto nueva hay que volver a medirlos; `null` desactiva el efecto.
+     */
+    heroLights: [
+      [24, 53.2],
+      [76, 53.2],
+    ] as [number, number][] | null,
     /** Fachada real del concesionario (fuente: jclautomocion.com; 739 px, pedir original en alta). */
     showroomPhoto: "/brand/fachada-jcl.webp" as string | null,
   },

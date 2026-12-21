@@ -29,7 +29,7 @@ export function Concierge() {
         <div>
           <h2
             id="concierge-title"
-            className="text-xl font-semibold tracking-tight"
+            className="display text-[2.1rem]"
           >
             ¿Buscas un coche concreto?
           </h2>
@@ -54,7 +54,7 @@ export function Concierge() {
             onChange={(e) => setText(e.target.value)}
             maxLength={300}
             placeholder="Marca, modelo, presupuesto…"
-            className="h-12 min-w-0 flex-1 rounded-md border border-white/15 bg-ink/60 px-4 text-base text-paper placeholder:text-white/40 focus:border-red-hi focus:outline-none"
+            className="h-12 min-w-0 shrink-0 rounded-md sm:flex-1 border border-white/15 bg-ink/60 px-4 text-base text-paper placeholder:text-white/40 focus:border-red-hi focus:outline-none"
           />
           <button
             type="submit"
