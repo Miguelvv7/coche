@@ -67,7 +67,7 @@ export function VehicleCard({
   );
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-graphite text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/25">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-graphite text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/25 has-[h3_a:focus-visible]:ring-2 has-[h3_a:focus-visible]:ring-red-hi">
       <div
         className={`relative overflow-hidden bg-anthracite ${compact ? "aspect-square" : "aspect-[1/1.08]"}`}
       >
@@ -107,7 +107,7 @@ export function VehicleCard({
               href={`/vehiculos/${v.slug}`}
               // Precarga la ficha completa: se abre al instante y la foto se transforma
               prefetch
-              className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-red-hi"
+              className="focus-visible:!outline-none"
             >
               {v.make} {v.model}
             </Link>
@@ -159,6 +159,15 @@ export function VehicleCard({
         </dl>
       )}
       {!compact && <CardActions id={v.id} title={name} />}
+      {/* Toda la tarjeta abre el coche: foto, datos y "Ver este coche". Va aparte porque el
+          enlace del nombre vive dentro de una caja con posición propia y no puede estirarse.
+          Los botones de guardar y comparar quedan por encima (z-10). */}
+      <Link
+        href={`/vehiculos/${v.slug}`}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0 z-[5]"
+      />
     </article>
   );
 }
