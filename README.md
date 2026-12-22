@@ -82,7 +82,8 @@ La URL de un coche se fija la primera vez que se publica (no cambia aunque edite
 
 ## Funciones para el comprador
 
-- **Descubrir** (`/descubrir`): coches a pantalla completa; vertical para cambiar de coche, horizontal para sus fotos, doble toque para guardar.
+- **Tono**: el público incluye gente mayor y poco acostumbrada al móvil. Palabras corrientes (nada de «stock», «ficha» o «equipamiento»), iconos siempre con su nombre escrito y letra un 6 % mayor (`html` en `globals.css`). Los nombres del menú están en `src/config/nav.ts`.
+- **Fotos** (`/descubrir`): coches a pantalla completa; vertical para cambiar de coche, horizontal para sus fotos, doble toque para guardar.
 - **Presupuesto** (portada): cuentarrevoluciones que cuenta en directo cuántos coches entran.
 - **Asistente** (`/asistente`): cuatro preguntas y los coches que encajan, con el motivo. Reglas en [`src/lib/vehicles/match.ts`](src/lib/vehicles/match.ts).
 - **Comparador** (`/comparar`), **guardados** y **vistos hace poco** (`/guardados`): se guardan solo en el navegador del visitante.

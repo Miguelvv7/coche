@@ -33,7 +33,7 @@ export function HeroLights({ lights }: { lights: [number, number][] }) {
         tabIndex={-1}
         aria-hidden="true"
         onClick={() => setFlash((f) => f + 1)}
-        className="absolute inset-x-0 top-[36%] h-[34%] cursor-pointer"
+        className="pointer-events-auto absolute inset-x-0 top-[36%] h-[34%] cursor-pointer"
       />
     </>
   );

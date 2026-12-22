@@ -33,7 +33,7 @@ export function Concierge() {
           >
             ¿Buscas un coche concreto?
           </h2>
-          <p className="mt-1.5 text-[0.95rem] leading-relaxed text-paper/65">
+          <p className="mt-1.5 leading-relaxed text-paper/80">
             Dinos qué necesitas y lo buscamos por ti. Te contestamos por
             WhatsApp.
           </p>
@@ -53,14 +53,14 @@ export function Concierge() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={300}
-            placeholder="Marca, modelo, presupuesto…"
+            placeholder="Marca, modelo, precio…"
             className="h-12 min-w-0 shrink-0 rounded-md sm:flex-1 border border-white/15 bg-ink/60 px-4 text-base text-paper placeholder:text-white/40 focus:border-red-hi focus:outline-none"
           />
           <button
             type="submit"
             className="h-12 shrink-0 rounded-md bg-red px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-red-hi"
           >
-            Enviar consulta
+            Enviar por WhatsApp
           </button>
         </form>
       </div>

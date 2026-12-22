@@ -27,7 +27,12 @@ const arc = (from: number, to: number, r: number) => {
  */
 export function BudgetGauge({ prices, max }: { prices: number[]; max: number }) {
   const step = max > 40000 ? 1000 : 500;
-  const [value, setValue] = useState(() => Math.round((max * 0.6) / step) * step);
+  const [value, setValue] = useState(() => {
+    // Empieza en un precio con coches: que lo primero que se lea no sea «no hay ninguno»
+    const sorted = [...prices].sort((a, b) => a - b);
+    const middle = sorted[Math.floor((sorted.length - 1) / 2)] ?? max * 0.6;
+    return Math.min(max, Math.ceil(middle / step) * step);
+  });
   const count = prices.filter((p) => p <= value).length;
   const frac = value / max;
   const angle = START + SWEEP * frac;
@@ -105,8 +110,8 @@ export function BudgetGauge({ prices, max }: { prices: number[]; max: number }) 
           x="160"
           y="198"
           textAnchor="middle"
-          fill="rgba(255,255,255,.5)"
-          fontSize="11"
+          fill="rgba(255,255,255,.75)"
+          fontSize="14"
         >
           miles de €
         </text>
@@ -134,7 +139,7 @@ export function BudgetGauge({ prices, max }: { prices: number[]; max: number }) 
       </svg>
 
       <label htmlFor="budget" className="sr-only">
-        Presupuesto máximo
+        Lo máximo que quieres gastar
       </label>
       <input
         id="budget"
@@ -152,16 +157,16 @@ export function BudgetGauge({ prices, max }: { prices: number[]; max: number }) 
       />
       <Link
         href={
-          count > 0 ? `/vehiculos?precioMax=${value}` : "/asistente"
+          count > 0 ? `/vehiculos?precioMax=${value}` : "/a-la-carta"
         }
         className="mt-3 flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-red font-semibold text-white transition-colors hover:bg-red-hi"
       >
         <span aria-live="polite">
           {count === 0
-            ? "Que me lo busquen"
+            ? "No hay ninguno: te lo buscamos"
             : count === 1
-              ? "Ver el coche que entra"
-              : `Ver los ${count} coches que entran`}
+              ? "Ver 1 coche por ese dinero"
+              : `Ver ${count} coches por ese dinero`}
         </span>
         <ArrowRight className="size-5" />
       </Link>

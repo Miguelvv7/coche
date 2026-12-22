@@ -30,8 +30,8 @@ export function MapEmbed() {
           <span className="flex size-14 items-center justify-center rounded-full bg-red text-white transition-transform group-hover:scale-110">
             <Pin className="size-6" />
           </span>
-          <span className="font-medium text-xs">Cargar mapa</span>
-          <span className="max-w-xs px-6 text-xs text-mute">
+          <span className="font-medium text-sm">Ver el mapa</span>
+          <span className="max-w-xs px-6 text-sm text-mute">
             Al cargarlo se conectará con Google Maps.
           </span>
         </button>

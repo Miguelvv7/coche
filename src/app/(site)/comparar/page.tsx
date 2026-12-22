@@ -18,7 +18,7 @@ export default async function ComparePage() {
     .map((v) => toLite(v));
   return (
     <div className="container-x min-h-[80svh] pb-16 pt-24 sm:pt-36">
-      <h1 className="display text-[clamp(3.8rem,13vw,6.5rem)]">Cara a cara</h1>
+      <h1 className="display text-[clamp(3.8rem,13vw,6.5rem)]">Comparar coches</h1>
       <Comparator vehicles={vehicles} />
     </div>
   );

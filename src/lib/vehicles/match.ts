@@ -10,7 +10,7 @@ import {
 export const USES = ["ciudad", "viajes", "familia", "disfrutar"] as const;
 export type Use = (typeof USES)[number];
 export const useLabel: Record<Use, string> = {
-  ciudad: "Moverme por la ciudad",
+  ciudad: "Moverme por el pueblo y la ciudad",
   viajes: "Viajar y hacer carretera",
   familia: "Llevar a la familia",
   disfrutar: "Disfrutar conduciendo",
@@ -45,7 +45,7 @@ function useReason(v: Vehicle, use: Use): string | null {
       if (v.envLabel === "0" || v.envLabel === "ECO")
         return `Etiqueta ${envLabelText[v.envLabel]}`;
       return v.powerCv != null && v.powerCv <= 120
-        ? `${v.powerCv} CV, contenido para ciudad`
+        ? `${v.powerCv} CV, de sobra para el día a día`
         : null;
     case "viajes":
       if (v.fuel === "diesel") return "Diésel, pensado para carretera";

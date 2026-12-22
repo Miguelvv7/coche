@@ -40,7 +40,7 @@ export async function CatalogPage({
   return (
     <>
       <div className="container-x pb-5 pt-24 sm:pt-36">
-        <h1 className="display text-[clamp(3.8rem,15vw,7.5rem)] !leading-[0.85]">
+        <h1 className="display text-[clamp(3rem,13.6vw,7.5rem)] !leading-[0.85]">
           {title}
         </h1>
         <p className="mt-4 max-w-xl leading-relaxed text-metal">{intro}</p>

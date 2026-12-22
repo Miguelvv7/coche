@@ -17,7 +17,7 @@ export default function VehiclesPage() {
           Coches <span className="text-red-hi">en venta</span>
         </>
       }
-      intro="Seminuevos, ocasión y Km 0 en Peñaflor, Sevilla. Filtra, compara y pregúntanos por WhatsApp."
+      intro="Toca un coche para ver todas sus fotos y sus datos."
       path="/vehiculos"
       crumbs={[{ name: "Vehículos", path: "/vehiculos" }]}
     />

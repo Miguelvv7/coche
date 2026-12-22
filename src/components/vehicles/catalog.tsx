@@ -78,7 +78,7 @@ function Select({
         className={
           hideLabel
             ? "sr-only"
-            : "mb-1.5 block text-[0.8125rem] font-semibold text-paper/80"
+            : "mb-1.5 block text-[0.95rem] font-semibold text-paper/90"
         }
       >
         {label}
@@ -117,7 +117,7 @@ function Range({
   const num = (v: string) => (v === "" ? undefined : Number(v));
   return (
     <fieldset>
-      <legend className="mb-1.5 text-[0.8125rem] font-semibold text-paper/80">
+      <legend className="mb-1.5 text-[0.95rem] font-semibold text-paper/90">
         {title}
       </legend>
       <div className="grid grid-cols-2 gap-2">
@@ -350,7 +350,7 @@ function FilterFields({
           value={f.status}
           onChange={(v) => set({ status: pick(v) })}
         >
-          <option value="">En stock (sin vendidos)</option>
+          <option value="">A la venta (sin los vendidos)</option>
           {facets.statuses.map((x) => (
             <option key={x} value={x}>
               {statusLabel[x]}
@@ -478,7 +478,7 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
             enterKeyHint="search"
             autoComplete="off"
             maxLength={80}
-            placeholder="Buscar marca, modelo, año, combustible…"
+            placeholder="¿Qué coche buscas?"
             value={filters.q ?? ""}
             onChange={(e) => set({ q: e.target.value || undefined })}
             className="h-12 w-full rounded-md border border-white/10 bg-graphite pl-12 pr-12 text-base text-paper placeholder:text-paper/45 transition-colors hover:border-white/25 focus:border-red-hi focus:outline-none [&::-webkit-search-cancel-button]:hidden"
@@ -508,7 +508,7 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
             >
               <Sliders /> Filtros{" "}
               {active > 0 && (
-                <span className="rounded bg-red px-1.5 text-xs">{active}</span>
+                <span className="rounded bg-red px-1.5 text-sm">{active}</span>
               )}
             </button>
             <label htmlFor="sort" className="sr-only">
@@ -570,21 +570,21 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
         </div>
         <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
           <p
-            className="text-[0.95rem] text-paper/60"
+            className="text-base text-paper/75"
             role="status"
             aria-live="polite"
           >
             <strong className="text-lg text-white">{results.length}</strong>{" "}
-            {results.length === 1 ? "vehículo" : "vehículos"}
-            {(active > 0 || onlyFavs) && <> de {totalInStock} en stock</>}
+            {results.length === 1 ? "coche" : "coches"}
+            {(active > 0 || onlyFavs) && <> de {totalInStock}</>}
           </p>
           <button
             type="button"
             onClick={() => setCompact((c) => !c)}
-            aria-label={compact ? "Ver fotos grandes" : "Ver en cuadrícula"}
-            className="inline-flex size-11 items-center justify-center rounded-lg text-paper/80 ring-1 ring-white/15 sm:hidden"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3.5 text-[0.95rem] font-medium text-paper/90 ring-1 ring-white/20 sm:hidden"
           >
             {compact ? <Rows /> : <Grid />}
+            {compact ? "Más grandes" : "Más pequeños"}
           </button>
         </div>
 
@@ -601,11 +601,11 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
         ) : (
           <div className="rounded-xl bg-graphite p-10 text-center ring-1 ring-white/10">
             <p className="display text-5xl text-white">
-              {onlyFavs ? "Sin favoritos" : "Sin resultados"}
+              {onlyFavs ? "Ninguno guardado" : "No hay ninguno"}
             </p>
             <p className="mt-3 text-paper/60">
               {onlyFavs
-                ? "Pulsa el corazón de un coche para guardarlo aquí."
+                ? "Toca «Guardar» en un coche y lo tendrás aquí."
                 : filters.q
                   ? `No tenemos ahora mismo nada que coincida con «${filters.q.trim()}».`
                   : "Ahora mismo no tenemos ninguno así."}
@@ -626,7 +626,7 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
                 rel="noopener noreferrer"
                 className="ml-0 mt-3 inline-flex min-h-12 items-center gap-2.5 rounded-md px-6 text-sm font-semibold ring-1 ring-white/25 sm:ml-3"
               >
-                <WhatsApp /> Avisadme si entra
+                <WhatsApp /> Avisadme si entra uno
               </a>
             )}
           </div>

@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 const steps = [
   {
     t: "Cuéntanos qué buscas",
-    d: "Marca, modelo, versión, año, kilómetros, combustible, cambio, color, presupuesto… lo que tengas claro.",
+    d: "Marca, modelo, año, color, cuánto quieres gastar… lo que tengas claro.",
   },
   {
-    t: "Te informamos",
-    d: "Te explicamos cómo funciona el servicio de búsqueda a la carta para tu caso.",
+    t: "Te lo explicamos",
+    d: "Te contamos cómo hacemos la búsqueda en tu caso.",
   },
   {
     t: "Hablamos",
@@ -29,7 +29,7 @@ const steps = [
 export default function ALaCartaPage() {
   return (
     <PageShell
-      eyebrow="Servicio a la carta"
+      eyebrow="Te lo buscamos"
       title={
         <>
           ¿No encuentras el coche <span className="text-red">que buscas?</span>
@@ -37,12 +37,11 @@ export default function ALaCartaPage() {
       }
       intro={
         <p>
-          Cuéntanos qué vehículo tienes en mente y te informamos sobre nuestro
-          servicio de búsqueda a la carta.
+          Dinos cuál quieres y nosotros te lo buscamos.
         </p>
       }
       path="/a-la-carta"
-      crumb="A la carta"
+      crumb="Te lo buscamos"
     >
       <div className="container-x pb-24">
         <ol className="grid border-l border-t border-white/10 md:grid-cols-3">
@@ -65,7 +64,7 @@ export default function ALaCartaPage() {
             external
             icon={<WhatsApp className="size-4" />}
           >
-            Cuéntanos qué buscas
+            Decirlo por WhatsApp
           </ButtonLink>
         </div>
       </div>

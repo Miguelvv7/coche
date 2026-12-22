@@ -21,7 +21,7 @@ export default function ContactPage() {
       intro={
         <p>
           La forma más rápida de hablar con nosotros es WhatsApp. También puedes
-          llamarnos o visitarnos.
+          llamarnos o venir a vernos.
         </p>
       }
       path="/contacto"
@@ -33,14 +33,14 @@ export default function ContactPage() {
           external
           icon={<WhatsApp className="size-4" />}
         >
-          WhatsApp
+          Escribir por WhatsApp
         </ButtonLink>
         <ButtonLink
           href={telUrl}
           variant="light"
           icon={<Phone className="size-4" />}
         >
-          {site.phone.display}
+          Llamar al {site.phone.display}
         </ButtonLink>
         <ButtonLink href={site.social.instagram} external variant="ghost">
           Instagram

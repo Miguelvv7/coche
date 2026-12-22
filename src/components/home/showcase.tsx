@@ -25,7 +25,7 @@ export async function Showcase() {
     >
       <div className="container-x flex items-end justify-between gap-6">
         <SectionHeading
-          eyebrow="En la nave ahora"
+          eyebrow="A la venta ahora"
           title={<span id="catalogo-title">Recién llegados</span>}
         />
         {total > 0 && (
@@ -33,7 +33,7 @@ export async function Showcase() {
             href="/vehiculos"
             className="hidden min-h-11 shrink-0 items-center gap-2 font-semibold hover:text-red-hi sm:inline-flex"
           >
-            Todo el stock <ArrowRight />
+            Ver todos los coches <ArrowRight />
           </Link>
         )}
       </div>
@@ -55,7 +55,7 @@ export async function Showcase() {
               href="/vehiculos"
               className="flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-white/[.07] font-semibold ring-1 ring-white/15"
             >
-              Ver todo el stock <ArrowRight className="size-5" />
+              Ver todos los coches <ArrowRight className="size-5" />
             </Link>
           </div>
         </>
@@ -84,10 +84,11 @@ export async function Budget() {
             id="presupuesto"
             className="display text-[clamp(3.3rem,7vw,5.6rem)]"
           >
-            ¿Hasta dónde <span className="text-red-hi">pisas?</span>
+            ¿Cuánto quieres <span className="text-red-hi">gastar?</span>
           </h2>
           <p className="mt-4 max-w-md text-metal">
-            Pon tu presupuesto y te decimos cuántos coches entran.
+            Mueve el botón blanco con el dedo y te decimos qué coches hay por
+            ese dinero.
           </p>
         </div>
         <BudgetGauge prices={prices} max={Math.ceil(top / unit) * unit} />
@@ -99,20 +100,20 @@ export async function Budget() {
 const tools = [
   {
     href: "/asistente",
-    title: "Asistente",
-    text: "Cuatro preguntas y te decimos qué coche del stock te encaja.",
+    title: "Te ayudamos a elegir",
+    text: "Contesta cuatro preguntas fáciles y te decimos qué coche te va mejor.",
     Icon: Sliders,
   },
   {
     href: "/comparar",
-    title: "Comparador",
-    text: "Hasta tres coches lado a lado, con lo mejor de cada uno marcado.",
+    title: "Comparar coches",
+    text: "Pon dos o tres coches juntos y mira cuál te conviene.",
     Icon: Compare,
   },
   {
     href: "/guardados",
-    title: "Guardados",
-    text: "Tu lista en este móvil. Mándanosla entera en un solo mensaje.",
+    title: "Mis guardados",
+    text: "Los coches que has marcado con el corazón, todos en un sitio.",
     Icon: Heart,
   },
 ];
@@ -162,11 +163,11 @@ export async function Tools() {
               className="absolute inset-0 -z-10 bg-gradient-to-t from-red from-20% via-red/85 via-38% to-transparent to-58%"
             />
             <span className="display flex items-center gap-3 text-[3.2rem]">
-              Descubrir <Swipe className="size-9" />
+              Ver las fotos <Swipe className="size-9" />
             </span>
             <span className="mt-2 max-w-sm leading-snug text-white/90">
-              Los coches a pantalla completa. Desliza hacia arriba para pasar al
-              siguiente y toca dos veces para guardarlo.
+              Los coches en grande, uno detrás de otro. Pasa el dedo hacia arriba
+              para ver el siguiente.
             </span>
           </Link>
         </Reveal>
@@ -179,8 +180,8 @@ export async function Tools() {
               >
                 <Icon className="size-7 shrink-0 text-red-hi" />
                 <span className="min-w-0 flex-1">
-                  <span className="display block text-[1.75rem]">{title}</span>
-                  <span className="mt-1 block text-sm leading-snug text-metal">
+                  <span className="display block text-[1.9rem]">{title}</span>
+                  <span className="mt-1 block text-base leading-snug text-metal">
                     {text}
                   </span>
                 </span>

@@ -5,7 +5,7 @@ import { toLite } from "@/lib/vehicles/lite";
 import { applyFilters } from "@/lib/vehicles/filters";
 
 export const metadata: Metadata = {
-  title: "Descubrir coches",
+  title: "Fotos de los coches en venta",
   description:
     "Recorre los coches de JCL Automoción a pantalla completa: desliza para pasar al siguiente, guarda los que te gusten y pregunta por WhatsApp.",
   alternates: { canonical: "/descubrir" },

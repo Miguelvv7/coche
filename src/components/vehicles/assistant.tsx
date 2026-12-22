@@ -68,7 +68,7 @@ export function Assistant({ vehicles }: { vehicles: Vehicle[] }) {
     },
     {
       key: "energy",
-      title: "¿Qué motor prefieres?",
+      title: "¿Gasolina, diésel u otro?",
       options: ENERGIES.map((e) => ({ label: energyLabel[e], value: e })),
     },
   ];
@@ -144,7 +144,7 @@ export function Assistant({ vehicles }: { vehicles: Vehicle[] }) {
           <button
             type="button"
             onClick={() => answer(null)}
-            className="min-h-14 rounded-xl text-base font-medium text-metal hover:text-white"
+            className="min-h-14 rounded-xl text-base font-medium text-paper/85 ring-1 ring-white/15 hover:text-white"
           >
             Me da igual
           </button>
@@ -163,17 +163,17 @@ export function Assistant({ vehicles }: { vehicles: Vehicle[] }) {
         className="display text-[clamp(3.6rem,13vw,6.5rem)] !leading-[0.85] focus:outline-none"
       >
         {matches.length === 0
-          ? "Ese hay que buscarlo"
+          ? "Ese te lo buscamos"
           : matches.length === 1
-            ? "Este te encaja"
-            : `${matches.length} te encajan`}
+            ? "Este te va bien"
+            : `${matches.length} te van bien`}
       </h1>
       <p className="mt-4 max-w-xl leading-relaxed text-metal">
         {matches.length === 0
           ? "Ahora mismo no tenemos ninguno así en la nave. Mándanos lo que has contestado y te decimos cómo encontrarlo."
           : wish
             ? `Según lo que nos has dicho: ${wish}.`
-            : "Como todo te da igual, aquí tienes el stock completo."}
+            : "Como todo te da igual, aquí los tienes todos."}
       </p>
       {matches.length > 0 && (
         <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

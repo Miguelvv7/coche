@@ -34,7 +34,7 @@ const values = [
 export default function AboutPage() {
   return (
     <PageShell
-      eyebrow="Sobre nosotros"
+      eyebrow="Quiénes somos"
       title="Más de 20 años vendiendo coches en Peñaflor"
       intro={
         <p>
@@ -46,7 +46,7 @@ export default function AboutPage() {
         </p>
       }
       path="/sobre-nosotros"
-      crumb="Sobre nosotros"
+      crumb="Quiénes somos"
     >
       <div className="container-x pb-24">
         {site.media.showroomPhoto && (
@@ -76,7 +76,7 @@ export default function AboutPage() {
         </ul>
 
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/vehiculos">Ver vehículos</ButtonLink>
+          <ButtonLink href="/vehiculos">Ver los coches</ButtonLink>
           <ButtonLink href="/contacto" variant="ghost">
             Contactar
           </ButtonLink>

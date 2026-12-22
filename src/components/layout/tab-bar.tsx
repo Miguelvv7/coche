@@ -3,15 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { whatsappMessages, whatsappUrl } from "@/lib/whatsapp";
-import { useFavorites } from "@/components/vehicles/saved";
-import { Car, Heart, Home, Swipe, WhatsApp } from "@/components/ui/icons";
+import { telUrl, whatsappMessages, whatsappUrl } from "@/lib/whatsapp";
+import { Car, Home, Phone, Swipe, WhatsApp } from "@/components/ui/icons";
 
 /** La ficha de un coche tiene su propia barra con el precio y el contacto. */
 const isVehiclePage = (p: string) => /^\/vehiculos\/[^/]+$/.test(p);
 
 const itemCls =
-  "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium text-paper/60 transition-colors active:text-white aria-[current=page]:text-white";
+  "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.8125rem] max-[359px]:text-[0.7rem] font-medium text-paper/80 transition-colors active:text-white aria-[current=page]:text-white";
 
 function Item({
   href,
@@ -39,8 +38,8 @@ function Item({
 /** Móvil: barra inferior tipo app. Escritorio: botón flotante de WhatsApp. */
 export function TabBar() {
   const pathname = usePathname();
-  const { favs } = useFavorites();
-  if (isVehiclePage(pathname)) return null;
+  if (isVehiclePage(pathname))
+    return <div aria-hidden="true" className="h-24 lg:hidden" />;
   const wa = whatsappUrl(whatsappMessages.general);
 
   return (
@@ -63,34 +62,24 @@ export function TabBar() {
           </Item>
           <Item
             href="/descubrir"
-            label="Descubrir"
+            label="Fotos"
             active={pathname === "/descubrir"}
           >
             <span className="-mt-5 inline-flex size-12 items-center justify-center rounded-full bg-red text-white shadow-[0_8px_24px_-4px_rgba(201,31,44,.9)] ring-4 ring-ink">
               <Swipe className="size-6" />
             </span>
           </Item>
-          <Item
-            href="/guardados"
-            label="Guardados"
-            active={pathname === "/guardados"}
-          >
-            <span className="relative">
-              <Heart className="size-[22px]" filled={favs.length > 0} />
-              {favs.length > 0 && (
-                <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-red px-1 text-center text-[0.625rem] font-bold leading-4 text-white">
-                  {favs.length}
-                </span>
-              )}
-            </span>
-          </Item>
+          <a href={telUrl} className={itemCls}>
+            <Phone className="size-[22px]" />
+            Llamar
+          </a>
           <a
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
             className={itemCls}
           >
-            <WhatsApp className="size-[22px]" />
+            <WhatsApp className="size-[22px] text-[#25d366]" />
             WhatsApp
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </a>
