@@ -28,7 +28,7 @@ npm run build && npm start
 
 | Variable | Obligatoria | Descripción |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Sí (prod.) | Dominio definitivo. Se usa en canonicals, sitemap, Open Graph y JSON-LD. |
+| `NEXT_PUBLIC_SITE_URL` | Sí (prod.) | Dominio definitivo. En Vercel, si falta, se usa el dominio de producción del proyecto. Se usa en canonicals, sitemap, Open Graph y JSON-LD. |
 | `ADMIN_EMAIL` | Sí | Email de acceso al panel. |
 | `ADMIN_PASSWORD_HASH` | Sí | Hash scrypt (genéralo con `npm run hash-password`). La contraseña nunca se guarda en claro. |
 | `SESSION_SECRET` | Sí | Secreto aleatorio ≥ 32 caracteres para firmar la sesión. |
@@ -76,6 +76,22 @@ Entra en **tudominio/admin** con tu email y contraseña. Funciona en el móvil.
 
 La URL de un coche se fija la primera vez que se publica (no cambia aunque edites el nombre). Las URL antiguas o mal escritas con el mismo código final redirigen a la correcta.
 
+**Cartel con QR**: botón *Cartel con QR* en el listado. Abre una hoja A4 con el precio, los datos y un QR que lleva a la ficha; imprímela o guárdala en PDF y ponla en la luna del coche.
+
+**Imagen para Instagram**: descarga una imagen vertical (1080×1920) con la foto, el nombre y el precio, lista para historias o estados de WhatsApp.
+
+## Funciones para el comprador
+
+- **Descubrir** (`/descubrir`): coches a pantalla completa; vertical para cambiar de coche, horizontal para sus fotos, doble toque para guardar.
+- **Presupuesto** (portada): cuentarrevoluciones que cuenta en directo cuántos coches entran.
+- **Asistente** (`/asistente`): cuatro preguntas y los coches que encajan, con el motivo. Reglas en [`src/lib/vehicles/match.ts`](src/lib/vehicles/match.ts).
+- **Comparador** (`/comparar`), **guardados** y **vistos hace poco** (`/guardados`): se guardan solo en el navegador del visitante.
+- **Pedir visita** y **aviso si entra un coche así**: preparan un mensaje de WhatsApp; la web no almacena datos personales.
+- **Gasto mensual en combustible** en la ficha, si el consumo está en l/100 km.
+- **Miniatura propia al compartir** (`/compartir/[slug]`): foto, nombre y precio al pegar el enlace en WhatsApp.
+
+**Encendido del hero:** `site.media.heroLights` marca la posición de los faros en la foto. Al cambiar la foto hay que volver a medirlos o ponerlo en `null`.
+
 ## Modo demostración (para enseñar la web)
 
 Por defecto el catálogo muestra el Audi RS 6 y el BMW M4 de ejemplo; `DEMO_VEHICLES=0` los quita todos (hacerlo al publicar el stock real). Con `DEMO_VEHICLES=1` muestra los 6 **vehículos de ejemplo** (o solo algunos con `DEMO_VEHICLES=rs6,m4`, el nombre de su foto en `public/demo`) ([`src/lib/demo/vehicles.ts`](src/lib/demo/vehicles.ts)) para poder enseñar la web antes de tener stock:
@@ -99,6 +115,7 @@ Todo está centralizado en [`src/config/site.ts`](src/config/site.ts): teléfono
 - Metadatos únicos por página y por vehículo (title con marca, modelo, año y precio), canonicals, Open Graph.
 - `sitemap.xml` dinámico: solo páginas públicas y vehículos **disponibles o reservados**. `robots.txt` bloquea `/admin` y `/api`.
 - JSON-LD: `AutoDealer` (con geo, área de servicio e Instagram), `WebSite`, `BreadcrumbList`, `FAQPage` (preguntas visibles en la portada y en contacto) y `Car`+`Product`+`Offer` por vehículo, con disponibilidad real. **Sin reseñas ni valoraciones inventadas.**
+- Páginas propias por tipo (`/vehiculos/tipo/seminuevos`) y por marca (`/vehiculos/marca/audi`), con `ItemList`. Solo se indexan y entran en el sitemap si hay stock real.
 - Vendidos con `noindex`; borradores y archivados devuelven 404.
 - Redirecciones 308: `/coches` y `/stock` → `/vehiculos`, `/lavado` y `/centro-de-lavado` → `/` (el centro de lavado se retiró de la web a petición del cliente).
 - Pendiente tras publicar: alta en Google Search Console, enviar el sitemap, validar con la [Prueba de resultados enriquecidos](https://search.google.com/test/rich-results) y enlazar la web desde la ficha de Google Business Profile.
@@ -110,6 +127,8 @@ Todo está centralizado en [`src/config/site.ts`](src/config/site.ts): teléfono
 - Login limitado a 5 intentos / 15 min por IP (en memoria; en serverless con varias instancias conviene complementar con el firewall de la plataforma).
 - Validación con Zod de todos los datos; solo se aceptan imágenes del propio almacenamiento.
 - Archivos validados por su firma binaria (no por la extensión); las fotos se re-codifican con sharp (WebP, máx. 2400 px, sin EXIF).
+- Content-Security-Policy: solo recursos propios, el almacenamiento de fotos y el mapa de Google. Los scripts en línea siguen permitidos (`unsafe-inline`) porque las páginas son estáticas y Next.js los necesita.
+- Cookie de sesión con prefijo `__Host-` en producción; el límite de intentos usa la IP que añade el proxy, no la que declara el cliente.
 - Cabeceras: `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS; `/admin` con `no-store` y `noindex`.
 - Supabase: RLS activado sin políticas públicas; solo el servidor accede con la service-role key.
 
@@ -118,19 +137,20 @@ Todo está centralizado en [`src/config/site.ts`](src/config/site.ts): teléfono
 ```bash
 npm run typecheck   # TypeScript sin errores
 npm run lint        # ESLint sin errores
-npm test            # 18 tests unitarios (filtros, ordenación, URL, WhatsApp, slugs, contraseñas, tokens, validación, detección de archivos)
+npm test            # 36 tests unitarios (asistente, comparador, consumo, avisos, filtros, ordenación, URL, WhatsApp, slugs, contraseñas, tokens, validación, detección de archivos)
 npm run build       # build de producción correcto
 ```
 
-Además se ejecutó una prueba end-to-end (28 comprobaciones) contra el servidor de producción con datos temporales, que luego se borraron: login correcto/incorrecto y cookie segura; cookie falsificada; subida de foto (conversión a WebP, eliminación de EXIF); rechazo de archivo disfrazado, de otro origen y sin sesión; Server Actions sin sesión, con imágenes externas y con datos no válidos; alta y publicación; aparición en portada, catálogo, ficha y sitemap; enlace de WhatsApp con el vehículo y la referencia; JSON-LD; redirección de slug; marcar vendido (noindex, fuera de sitemap y destacados); archivar (404) y eliminar con confirmación.
+En la primera versión se ejecutó además una prueba end-to-end (28 comprobaciones) contra el servidor de producción con datos temporales, que luego se borraron: login correcto/incorrecto y cookie segura; cookie falsificada; subida de foto (conversión a WebP, eliminación de EXIF); rechazo de archivo disfrazado, de otro origen y sin sesión; Server Actions sin sesión, con imágenes externas y con datos no válidos; alta y publicación; aparición en portada, catálogo, ficha y sitemap; enlace de WhatsApp con el vehículo y la referencia; JSON-LD; redirección de slug; marcar vendido (noindex, fuera de sitemap y destacados); archivar (404) y eliminar con confirmación.
 
-**Rendimiento móvil medido** (build de producción en local, móvil emulado 390 px, CPU 4× más lenta, red ~9 Mbps / 150 ms, mediana de 3 cargas):
+**Rendimiento móvil medido** (build de producción en local, iPhone 14 emulado, CPU 4× más lenta, red ~9 Mbps / 150 ms, mediana de 3 cargas, 6 coches de ejemplo):
 
 | Página | FCP | LCP | CLS | Peso total |
 |---|---|---|---|---|
-| Portada | 448 ms | 448 ms | 0 | 440 KB |
-| Catálogo | 444 ms | 484 ms | 0 | 474 KB |
-| Ficha | 420 ms | 616 ms | 0 | 380 KB |
+| Portada | 660 ms | 736 ms | 0 | 1.120 KB |
+| Catálogo | 620 ms | 636 ms | 0 | 1.153 KB |
+| Descubrir | 596 ms | 608 ms | 0 | 622 KB |
+| Ficha | 656 ms | 668 ms | 0 | 984 KB |
 
 Es una medición de laboratorio en local, sin CDN ni latencia real de servidor: hay que confirmar con PageSpeed Insights / Search Console una vez publicada.
 

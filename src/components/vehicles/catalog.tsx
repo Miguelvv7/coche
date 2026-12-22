@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   applyFilters,
   countActiveFilters,
+  describeFilters,
   DEFAULT_STATUSES,
   facetOptions,
   filtersToParams,
@@ -22,15 +23,27 @@ import {
   transmissionLabel,
   type Vehicle,
 } from "@/lib/vehicles/types";
-import { Close, Search, Sliders } from "@/components/ui/icons";
+import { whatsappMessages, whatsappUrl } from "@/lib/whatsapp";
+import {
+  Close,
+  Grid,
+  Heart,
+  Rows,
+  Search,
+  Sliders,
+  WhatsApp,
+} from "@/components/ui/icons";
 import { Concierge } from "./concierge";
-import { useFavorites } from "./favorites";
+import { useFavorites } from "./saved";
 import { VehicleCard } from "./vehicle-card";
 
 /* ───────────── Controles (tema oscuro) ───────────── */
 
 const selectCls =
   "select-chevron h-11 appearance-none rounded-md border border-white/10 bg-ink px-3.5 pr-10 text-[0.9rem] text-paper transition-colors hover:border-white/25 focus:border-red-hi focus:outline-none [&>option]:bg-ink";
+
+const chipCls =
+  "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-white/15 bg-graphite px-4 text-sm font-medium text-paper transition-colors hover:border-white/40 aria-pressed:border-red aria-pressed:bg-red aria-pressed:text-white";
 
 function steps(min: number, max: number, step: number) {
   const out: number[] = [];
@@ -360,6 +373,7 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
   );
   const [panelOpen, setPanelOpen] = useState(false);
   const [onlyFavs, setOnlyFavs] = useState(false);
+  const [compact, setCompact] = useState(false);
   const { favs } = useFavorites();
   const panelRef = useRef<HTMLDivElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
@@ -481,54 +495,28 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
           )}
         </form>
 
-        {/* Barra de resultados */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p
-            className="text-[0.95rem] text-paper/60"
-            role="status"
-            aria-live="polite"
-          >
-            <strong className="text-lg text-white">{results.length}</strong>{" "}
-            {results.length === 1 ? "vehículo" : "vehículos"}
-            {(active > 0 || onlyFavs) && <> de {totalInStock} en stock</>}
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Barra de resultados: una sola línea deslizable en móvil, siempre a mano */}
+        <div className="sticky top-16 z-20 -mx-4 mb-4 bg-ink/95 lg:static lg:mx-0">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 py-2.5 lg:flex-wrap lg:px-0">
             <button
               ref={openBtnRef}
               type="button"
               onClick={() => setPanelOpen(true)}
               aria-expanded={panelOpen}
               aria-controls="filters-panel"
-              className="inline-flex h-11 items-center gap-2 rounded-md bg-graphite px-4 text-sm font-medium text-white ring-1 ring-white/15 lg:hidden"
+              className={`${chipCls} !border-white/25 !text-white lg:hidden`}
             >
               <Sliders /> Filtros{" "}
               {active > 0 && (
                 <span className="rounded bg-red px-1.5 text-xs">{active}</span>
               )}
             </button>
-            <button
-              type="button"
-              aria-pressed={onlyFavs}
-              onClick={() => setOnlyFavs((x) => !x)}
-              className="inline-flex h-11 items-center gap-2 rounded-md border border-white/15 bg-graphite px-4 text-sm font-medium text-paper transition-colors hover:border-white/40 aria-pressed:border-red-hi aria-pressed:text-red-hi"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className={`size-4 ${onlyFavs ? "fill-red-hi" : "fill-none"}`}
-                stroke="currentColor"
-                strokeWidth="1.8"
-                aria-hidden="true"
-              >
-                <path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.2 11C19 15.6 12 20 12 20Z" />
-              </svg>
-              Favoritos{favCount > 0 && ` (${favCount})`}
-            </button>
             <label htmlFor="sort" className="sr-only">
               Ordenar por
             </label>
             <select
               id="sort"
-              className={`${selectCls} w-auto min-w-48 bg-graphite`}
+              className="select-chevron h-11 shrink-0 appearance-none rounded-full border border-white/15 bg-graphite pl-4 pr-9 text-sm font-medium text-paper hover:border-white/40 [&>option]:bg-ink"
               value={filters.sort}
               onChange={(e) => set({ sort: e.target.value as SortKey })}
             >
@@ -538,28 +526,89 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
                 </option>
               ))}
             </select>
+            <button
+              type="button"
+              aria-pressed={onlyFavs}
+              onClick={() => setOnlyFavs((x) => !x)}
+              className={chipCls}
+            >
+              <Heart className="size-4" filled={onlyFavs} />
+              Guardados{favCount > 0 && ` (${favCount})`}
+            </button>
+            {facets.transmissions.length > 1 && (
+              <button
+                type="button"
+                aria-pressed={filters.transmission === "automatico"}
+                onClick={() =>
+                  set({
+                    transmission:
+                      filters.transmission === "automatico"
+                        ? undefined
+                        : "automatico",
+                  })
+                }
+                className={chipCls}
+              >
+                Automático
+              </button>
+            )}
+            {facets.fuels.length > 1 &&
+              facets.fuels.map((x) => (
+                <button
+                  key={x}
+                  type="button"
+                  aria-pressed={filters.fuel === x}
+                  onClick={() =>
+                    set({ fuel: filters.fuel === x ? undefined : x })
+                  }
+                  className={chipCls}
+                >
+                  {fuelLabel[x]}
+                </button>
+              ))}
           </div>
+        </div>
+        <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
+          <p
+            className="text-[0.95rem] text-paper/60"
+            role="status"
+            aria-live="polite"
+          >
+            <strong className="text-lg text-white">{results.length}</strong>{" "}
+            {results.length === 1 ? "vehículo" : "vehículos"}
+            {(active > 0 || onlyFavs) && <> de {totalInStock} en stock</>}
+          </p>
+          <button
+            type="button"
+            onClick={() => setCompact((c) => !c)}
+            aria-label={compact ? "Ver fotos grandes" : "Ver en cuadrícula"}
+            className="inline-flex size-11 items-center justify-center rounded-lg text-paper/80 ring-1 ring-white/15 sm:hidden"
+          >
+            {compact ? <Rows /> : <Grid />}
+          </button>
         </div>
 
         {results.length > 0 ? (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <ul
+            className={`grid sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 ${compact ? "grid-cols-2 gap-2.5" : "gap-5"}`}
+          >
             {results.map((v, i) => (
               <li key={v.id}>
-                <VehicleCard v={v} priority={i < 2} />
+                <VehicleCard v={v} priority={i < 2} compact={compact} />
               </li>
             ))}
           </ul>
         ) : (
           <div className="rounded-xl bg-graphite p-10 text-center ring-1 ring-white/10">
-            <p className="display text-4xl text-white">
+            <p className="display text-5xl text-white">
               {onlyFavs ? "Sin favoritos" : "Sin resultados"}
             </p>
             <p className="mt-3 text-paper/60">
               {onlyFavs
                 ? "Pulsa el corazón de un coche para guardarlo aquí."
                 : filters.q
-                  ? `No tenemos ahora mismo nada que coincida con «${filters.q.trim()}». Escríbenos y te lo buscamos.`
-                  : "Ningún vehículo coincide con estos filtros."}
+                  ? `No tenemos ahora mismo nada que coincida con «${filters.q.trim()}».`
+                  : "Ahora mismo no tenemos ninguno así."}
             </p>
             <button
               type="button"
@@ -568,6 +617,18 @@ export function Catalog({ vehicles }: { vehicles: Vehicle[] }) {
             >
               {onlyFavs ? "Ver todos" : "Quitar filtros"}
             </button>
+            {!onlyFavs && describeFilters(filters) && (
+              <a
+                href={whatsappUrl(
+                  whatsappMessages.alert(describeFilters(filters)),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-0 mt-3 inline-flex min-h-12 items-center gap-2.5 rounded-md px-6 text-sm font-semibold ring-1 ring-white/25 sm:ml-3"
+              >
+                <WhatsApp /> Avisadme si entra
+              </a>
+            )}
           </div>
         )}
       </div>

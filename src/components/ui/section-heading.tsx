@@ -29,13 +29,13 @@ export function SectionHeading({
         {eyebrow}
       </p>
       <Tag
-        className={`display mt-3 ${size === "md" ? "text-[clamp(1.85rem,4.5vw,2.75rem)]" : "text-[clamp(2.1rem,5.5vw,3.6rem)]"}`}
+        className={`display mt-3 ${size === "md" ? "text-[clamp(2.9rem,5.5vw,4rem)]" : "text-[clamp(3.3rem,7vw,5.6rem)]"}`}
       >
         {title}
       </Tag>
       {children && (
         <div
-          className={`mt-6 max-w-xl text-base leading-relaxed ${tone === "light" ? "text-black/60" : "text-metal"}`}
+          className={`mt-5 max-w-xl text-base leading-relaxed ${tone === "light" ? "text-black/60" : "text-metal"}`}
         >
           {children}
         </div>

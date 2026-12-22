@@ -32,9 +32,12 @@ export default function CookiesPage() {
         </p>
         <ul>
           <li>
-            <strong>sessionStorage «jcl-intro-seen»</strong>: recuerda durante
-            la sesión que ya has visto la animación de entrada. Se borra al
-            cerrar el navegador.
+            <strong>
+              localStorage «jcl-favoritos», «jcl-comparar» y «jcl-vistos»
+            </strong>
+            : guardan en tu navegador los coches que marcas, los que comparas y
+            los últimos que has visto. No nos llegan a nosotros; puedes borrarlos
+            desde los ajustes del navegador.
           </li>
           <li>
             <strong>Cookie «jcl_admin»</strong>: solo para el personal

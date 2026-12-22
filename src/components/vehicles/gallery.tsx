@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ViewTransition, useCallback, useEffect, useRef, useState } from "react";
 import type { Media, Video } from "@/lib/vehicles/types";
 import { Chevron, Close } from "@/components/ui/icons";
 
@@ -10,11 +10,14 @@ import { Chevron, Close } from "@/components/ui/icons";
  * y lightbox a pantalla completa con teclado (← → Esc) y zoom por toque/clic.
  */
 export function Gallery({
+  id,
   images,
   video,
   title,
   sold,
 }: {
+  /** Id del coche: enlaza la portada con la foto de su tarjeta al navegar. */
+  id: string;
   images: Media[];
   video: Video | null;
   title: string;
@@ -27,6 +30,8 @@ export function Gallery({
   const dialogRef = useRef<HTMLDivElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const total = images.length;
+  // Las fotos apaisadas se recortan menos en un marco cuadrado
+  const portrait = (images[0]?.height ?? 0) > (images[0]?.width ?? 0);
 
   const goTo = useCallback(
     (i: number, smooth = true) => {
@@ -83,10 +88,11 @@ export function Gallery({
   return (
     <div>
       <div className="relative -mx-4 overflow-hidden ring-white/10 sm:mx-0 sm:rounded-xl sm:ring-1">
+        <ViewTransition name={`coche-${id}`} share="morph" default="none">
         <div
           ref={trackRef}
           onScroll={onScroll}
-          className="flex aspect-[4/5] snap-x sm:aspect-[4/3] snap-mandatory overflow-x-auto overscroll-x-contain bg-graphite [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={`flex ${portrait ? "aspect-[4/5]" : "aspect-square"} snap-x sm:aspect-[4/3] snap-mandatory overflow-x-auto overscroll-x-contain bg-graphite [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
           aria-roledescription="carrusel"
           aria-label={`Fotografías de ${title}`}
         >
@@ -113,6 +119,7 @@ export function Gallery({
             </button>
           ))}
         </div>
+        </ViewTransition>
         {total > 1 && (
           <>
             <button

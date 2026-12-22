@@ -1,8 +1,8 @@
 import { Footer } from "@/components/layout/footer";
 import { Suspense } from "react";
 import { Header, HeaderWithPath } from "@/components/layout/header";
-import { MobileContactBar } from "@/components/layout/mobile-contact-bar";
-import { Preloader } from "@/components/layout/preloader";
+import { TabBar } from "@/components/layout/tab-bar";
+import { CompareTray } from "@/components/vehicles/compare-tray";
 import { JsonLd } from "@/components/ui/json-ld";
 import { dealerJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 
@@ -15,7 +15,6 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       >
         Saltar al contenido
       </a>
-      <Preloader />
       <Suspense fallback={<Header pathname={null} />}>
         <HeaderWithPath />
       </Suspense>
@@ -24,7 +23,8 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <Footer />
       <Suspense>
-        <MobileContactBar />
+        <TabBar />
+        <CompareTray />
       </Suspense>
       <JsonLd data={[dealerJsonLd(), websiteJsonLd()]} />
     </>

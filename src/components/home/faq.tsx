@@ -37,7 +37,7 @@ export function Faq() {
   return (
     <section
       aria-labelledby="faq"
-      className="cv-auto container-x py-24 sm:py-32"
+      className="cv-auto container-x py-16 sm:py-24"
     >
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">

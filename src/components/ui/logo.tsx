@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 
 /**
  * Logo oficial de JCL Automoción (sin redibujar).
- *  - "wide": logo horizontal (cabecera, pie, preloader).
+ *  - "wide": logo horizontal (cabecera y pie).
  *  - "mark": versión circular del avatar (espacios cuadrados pequeños).
  * `size` es la altura en píxeles.
  */

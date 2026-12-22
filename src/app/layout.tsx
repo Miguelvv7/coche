@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { site } from "@/config/site";
 import { demoEnabled } from "@/lib/demo/vehicles";
 import "./globals.css";
@@ -7,6 +7,15 @@ import "./globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+/** Titulares: condensada, pesada e inclinada, en la línea del logotipo. */
+const displayFont = Sofia_Sans_Extra_Condensed({
+  variable: "--font-display-face",
+  subsets: ["latin"],
+  style: "italic",
+  weight: "variable",
   display: "swap",
 });
 
@@ -37,7 +46,12 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: site.logoMark.src, apple: site.logoMark.src },
+  icons: { icon: "/brand/icon-192.png", apple: "/brand/apple-icon.png" },
+  appleWebApp: {
+    capable: true,
+    title: "JCL",
+    statusBarStyle: "black-translucent",
+  },
   formatDetection: { telephone: false },
 };
 
@@ -54,9 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      // El preloader añade una clase a <html> antes de hidratar (evita parpadeos)
-      suppressHydrationWarning
-      className={`${geistSans.variable} antialiased`}
+      className={`${geistSans.variable} ${displayFont.variable} antialiased`}
     >
       <body className="min-h-dvh flex flex-col">{children}</body>
     </html>
