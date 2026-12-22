@@ -31,7 +31,7 @@ const isLandscape = (m: Media) =>
   m.width != null && m.height != null && m.width > m.height;
 
 const railBtn =
-  "flex flex-col items-center gap-1 text-[0.6875rem] font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,.8)] active:scale-90 transition-transform disabled:opacity-40";
+  "flex flex-col items-center gap-1 text-[0.8125rem] font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,.8)] active:scale-90 transition-transform disabled:opacity-40";
 const railIcon =
   "inline-flex size-12 items-center justify-center rounded-full bg-black/45 ring-1 ring-white/20";
 
@@ -172,7 +172,7 @@ function Slide({
       )}
 
       {/* Acciones */}
-      <div className="absolute bottom-36 right-3 flex flex-col items-center gap-4">
+      <div className="absolute bottom-36 right-3 flex flex-col items-center gap-4 [@media(max-height:600px)]:bottom-28 [@media(max-height:600px)]:gap-2">
         <button
           type="button"
           className={railBtn}
@@ -207,7 +207,7 @@ function Slide({
       {/* Datos */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 pb-5">
         <div className="pr-20">
-          <p className="flex flex-wrap gap-1.5 text-xs font-semibold">
+          <p className="flex flex-wrap gap-1.5 text-sm font-semibold">
             {v.status !== "disponible" && (
               <span className="rounded bg-white px-2 py-1 leading-none text-ink">
                 {statusLabel[v.status]}
@@ -222,7 +222,7 @@ function Slide({
           <h2 className="display mt-2 text-[3.4rem] !leading-[0.84] text-white">
             {v.make} {v.model}
           </h2>
-          <p className="mt-2 text-sm leading-snug text-white/80">
+          <p className="mt-2 text-base leading-snug text-white/90">
             {v.year}, {formatKm(v.km)}, {fuelLabel[v.fuel].toLowerCase()},{" "}
             {transmissionLabel[v.transmission].toLowerCase()}
             {v.powerCv ? `, ${v.powerCv} CV` : ""}
@@ -237,7 +237,7 @@ function Slide({
             prefetch={active}
             className="inline-flex min-h-13 items-center justify-center gap-2 rounded-lg bg-white font-semibold text-ink"
           >
-            Ver ficha <ArrowRight className="size-5" />
+            Ver más <ArrowRight className="size-5" />
           </Link>
           <a
             href={whatsappUrl(whatsappMessages.vehicle(name, v.reference))}
@@ -245,7 +245,7 @@ function Slide({
             rel="noopener noreferrer"
             className="inline-flex min-h-13 items-center justify-center gap-2 rounded-lg bg-red font-semibold text-white"
           >
-            <WhatsApp className="size-5" /> Me interesa
+            <WhatsApp className="size-5" /> Preguntar
           </a>
         </div>
       </div>
@@ -258,6 +258,7 @@ export function Feed({ vehicles }: { vehicles: Vehicle[] }) {
   const [index, setIndex] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const total = vehicles.length;
+  const { ids: comparing } = useCompare();
 
   const go = (dir: 1 | -1) =>
     ref.current?.scrollBy({
@@ -272,7 +273,7 @@ export function Feed({ vehicles }: { vehicles: Vehicle[] }) {
 
   return (
     <div className="fixed inset-x-0 top-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] flex justify-center bg-black lg:bottom-0">
-      <h1 className="sr-only">Descubrir coches</h1>
+      <h1 className="sr-only">Fotos de los coches</h1>
       <div
         ref={ref}
         tabIndex={-1}
@@ -281,7 +282,7 @@ export function Feed({ vehicles }: { vehicles: Vehicle[] }) {
             Math.round(e.currentTarget.scrollTop / e.currentTarget.clientHeight),
           )
         }
-        className="no-scrollbar h-full w-full max-w-[480px] snap-y snap-mandatory overflow-y-auto overscroll-y-contain focus:outline-none"
+        className="no-scrollbar h-full w-full max-w-[480px] snap-y snap-mandatory overflow-y-auto overscroll-y-contain !outline-none"
       >
         {vehicles.map((v, i) => (
           <div key={v.id} className="h-full snap-start snap-always">
@@ -295,10 +296,10 @@ export function Feed({ vehicles }: { vehicles: Vehicle[] }) {
         ))}
         <div className="flex h-full snap-start snap-always flex-col justify-center bg-red p-6 text-white">
           <h2 className="display text-[clamp(4rem,20vw,6rem)] !leading-[0.84]">
-            {total > 0 ? "Hasta aquí el stock" : "Estamos subiendo los coches"}
+            {total > 0 ? "Ya los has visto todos" : "Estamos subiendo los coches"}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-white/90">
-            ¿No has visto el tuyo? Dinos qué buscas y te avisamos.
+            ¿No está el que quieres? Dinos cuál es y te lo buscamos.
           </p>
           <div className="mt-8 grid gap-3">
             <a
@@ -324,9 +325,18 @@ export function Feed({ vehicles }: { vehicles: Vehicle[] }) {
         </div>
       </div>
 
+      {/* Pista para quien no conoce este gesto; desaparece al pasar el primer coche */}
+      {index === 0 && total > 1 && comparing.length === 0 && (
+        <p className="pointer-events-none absolute inset-x-0 top-[calc(4.4rem+env(safe-area-inset-top))] flex [@media(max-height:600px)]:top-[calc(3.9rem+env(safe-area-inset-top))] justify-center lg:hidden">
+          <span className="hint-up flex items-center gap-2 rounded-full bg-black/65 px-4 py-2.5 text-[0.95rem] font-semibold max-[359px]:text-sm">
+            <Chevron className="size-5 -rotate-90" /> Sube el dedo para ver otro coche
+          </span>
+        </p>
+      )}
+
       <Link
         href="/vehiculos"
-        aria-label="Salir de Descubrir"
+        aria-label="Salir de las fotos"
         className="absolute right-3 top-[calc(0.6rem+env(safe-area-inset-top))] inline-flex size-11 items-center justify-center rounded-full bg-black/45 text-white lg:right-6 lg:top-6"
       >
         <Close />

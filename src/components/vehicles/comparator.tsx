@@ -27,8 +27,8 @@ export function Comparator({ vehicles }: { vehicles: Vehicle[] }) {
     <>
       <p className="mt-4 max-w-md text-metal">
         {cars.length < 2
-          ? "Elige dos o tres coches y míralos lado a lado."
-          : "Marcamos en rojo el mejor dato de cada fila."}
+          ? "Elige dos o tres coches y míralos juntos."
+          : "En rojo, el mejor en cada cosa."}
       </p>
 
       <div className="mt-7 grid gap-2 sm:gap-4" style={cols}>
@@ -92,7 +92,7 @@ export function Comparator({ vehicles }: { vehicles: Vehicle[] }) {
                 <th
                   scope="rowgroup"
                   colSpan={cars.length + (canAdd ? 1 : 0)}
-                  className="pt-3 text-left text-xs font-medium text-metal"
+                  className="pt-3 text-left text-sm font-medium text-metal"
                 >
                   {r.label}
                 </th>
@@ -130,7 +130,7 @@ export function Comparator({ vehicles }: { vehicles: Vehicle[] }) {
           rel="noopener noreferrer"
           className="mt-6 flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-red px-6 font-semibold text-white hover:bg-red-hi sm:inline-flex"
         >
-          <WhatsApp className="size-5" /> Estoy entre estos, ayudadme
+          <WhatsApp className="size-5" /> Ayudadme a decidir
         </a>
       )}
 

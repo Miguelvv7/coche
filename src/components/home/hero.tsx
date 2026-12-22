@@ -4,7 +4,8 @@ import { site } from "@/config/site";
 import { getPublicVehicles } from "@/lib/data";
 import { formatPrice } from "@/lib/vehicles/format";
 import { isInStock } from "@/lib/vehicles/types";
-import { ArrowRight, Swipe } from "@/components/ui/icons";
+import { ArrowRight, Phone } from "@/components/ui/icons";
+import { telUrl } from "@/lib/whatsapp";
 import { HeroLights } from "./hero-lights";
 
 const facts = [
@@ -27,7 +28,7 @@ export async function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-ink"
     >
-      <div className="relative flex overflow-clip min-h-[calc(100svh-3.5rem)] flex-col justify-end lg:min-h-[min(100svh,1000px)] lg:justify-center">
+      <div className="pointer-events-none relative flex overflow-clip min-h-[calc(100svh-3.5rem)] flex-col justify-end lg:min-h-[min(100svh,1000px)] lg:justify-center">
         {photo && (
           <div
             className="absolute left-1/2 top-[calc(37svh-110vw)] -z-10 w-[138vw] -translate-x-1/2 lg:left-auto lg:right-[-6vw] lg:top-1/2 lg:w-[max(66vw,64svh)] lg:translate-x-0 lg:-translate-y-[53%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
@@ -55,7 +56,7 @@ export async function Hero() {
         />
 
         <div className="container-x pointer-events-none pb-7 pt-24 lg:pb-24 lg:pt-40 [&_a]:pointer-events-auto">
-          <p className="text-[0.95rem] font-medium text-paper/80">
+          <p className="text-[0.95rem] font-medium text-paper/90 [text-shadow:0_1px_8px_rgba(0,0,0,.9)] max-[359px]:hidden">
             Coches de ocasión en Peñaflor, Sevilla
           </p>
           <h1
@@ -77,15 +78,15 @@ export async function Hero() {
               href="/vehiculos"
               className="group inline-flex min-h-14 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-red px-3 sm:px-5 font-semibold text-white transition-colors hover:bg-red-hi lg:px-8"
             >
-              {stock.length > 1 ? `Ver ${stock.length} coches` : "Ver coches"}
-              <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+              {stock.length > 1 ? "Ver los coches" : "Ver coches"}
+              <ArrowRight className="size-5 shrink-0 max-[384px]:hidden transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link
-              href="/descubrir"
+            <a
+              href={telUrl}
               className="inline-flex min-h-14 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white/12 px-3 sm:px-5 font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20 lg:px-8"
             >
-              <Swipe className="size-5" /> Descubrir
-            </Link>
+              <Phone className="size-5" /> Llamar
+            </a>
           </div>
           {heroCar && (
             <p className="mt-5 hidden text-sm text-paper/70 lg:block">
@@ -111,7 +112,7 @@ export async function Hero() {
             <span className="display block text-[1.35rem] text-white lg:text-3xl">
               {f.title}
             </span>
-            <span className="mt-1 block text-xs leading-snug text-paper/60 lg:text-sm">
+            <span className="mt-1 block text-sm leading-snug text-paper/75">
               {f.text}
             </span>
           </li>

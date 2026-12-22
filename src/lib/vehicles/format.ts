@@ -2,8 +2,13 @@ const eur = new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: "EUR",
   maximumFractionDigits: 0,
+  // Sin esto, en español «4500» no lleva punto y «12.000» sí
+  useGrouping: "always",
 });
-const num = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
+const num = new Intl.NumberFormat("es-ES", {
+  maximumFractionDigits: 0,
+  useGrouping: "always",
+});
 
 export function formatPrice(price: number | null): string {
   return price == null ? "Consultar precio" : eur.format(price);

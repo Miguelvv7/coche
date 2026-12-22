@@ -19,12 +19,12 @@ export function SavedList({ vehicles }: { vehicles: Vehicle[] }) {
 
   return (
     <>
-      <h1 className="display text-[clamp(3.8rem,13vw,6.5rem)]">Guardados</h1>
+      <h1 className="display text-[clamp(3.8rem,13vw,6.5rem)]">Mis guardados</h1>
       {saved.length === 0 ? (
         <div className="mt-6">
           <p className="max-w-md text-lg leading-relaxed text-metal">
-            Aún no has guardado ninguno. Toca el corazón de un coche y lo
-            tendrás aquí, en este móvil, sin crear ninguna cuenta.
+            Aún no has guardado ninguno. Toca «Guardar» en el coche que te guste
+            y lo tendrás aquí. No hace falta registrarse.
           </p>
           <div className="mt-7 grid gap-3 sm:flex">
             <ButtonLink
@@ -32,10 +32,10 @@ export function SavedList({ vehicles }: { vehicles: Vehicle[] }) {
               className="min-h-14"
               icon={<Swipe className="size-5" />}
             >
-              Descubrir coches
+              Ver las fotos
             </ButtonLink>
             <ButtonLink href="/vehiculos" variant="ghost" className="min-h-14">
-              Ver el catálogo
+              Ver todos los coches
             </ButtonLink>
           </div>
         </div>

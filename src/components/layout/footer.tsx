@@ -13,13 +13,13 @@ export function Footer() {
           <Logo size={64} />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-metal">
             Concesionario en Peñaflor (Sevilla) con más de 20 años de
-            experiencia. Seminuevos, ocasión, Km 0, importación y búsqueda a la
-            carta.
+            experiencia. Coches seminuevos, de ocasión, Km 0 y de importación. Y si no
+            tenemos el tuyo, te lo buscamos.
           </p>
         </div>
 
         <nav aria-label="Pie de página" className="md:col-span-3">
-          <p className="mb-4 text-sm font-semibold text-paper">Navegación</p>
+          <p className="mb-4 text-sm font-semibold text-paper">La web</p>
           <ul className="text-[0.95rem]">
             {mainNav.map((n) => (
               <li key={n.href}>

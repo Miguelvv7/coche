@@ -33,7 +33,7 @@ export function About() {
           id="nosotros"
           className="display text-[clamp(3.3rem,7vw,5.6rem)]"
         >
-          Más de 20 años <span className="text-red-hi">dando la cara</span>
+          Más de 20 años <span className="text-red-hi">vendiendo coches</span>
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-metal">
           Precios claros, el historial de cada coche a tu disposición y trato
@@ -42,7 +42,7 @@ export function About() {
         </p>
         <div className="mt-7">
           <ButtonLink href="/sobre-nosotros" variant="ghost">
-            Conócenos
+            Quiénes somos
           </ButtonLink>
         </div>
       </div>
@@ -74,8 +74,8 @@ export function ALaCarta() {
           ¿No está el tuyo? Lo buscamos.
         </h2>
         <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/90">
-          Cuéntanos marca, modelo y presupuesto. Te explicamos cómo funciona la
-          búsqueda a la carta para tu caso.
+          Dinos qué coche quieres y cuánto te quieres gastar. Nosotros te
+          explicamos cómo te lo buscamos.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink
@@ -85,7 +85,7 @@ export function ALaCarta() {
             className="min-h-14"
             icon={<WhatsApp className="size-5" />}
           >
-            Contarlo por WhatsApp
+            Decirlo por WhatsApp
           </ButtonLink>
           <ButtonLink
             href="/a-la-carta"
@@ -116,14 +116,14 @@ export function Visit() {
           />
           <dl className="mt-10 space-y-6">
             <div>
-              <dt className="text-sm text-metal">Dirección</dt>
+              <dt className="text-base text-metal">Dirección</dt>
               <dd className="mt-2 flex items-start gap-3 text-lg">
                 <Pin className="mt-1 size-5 shrink-0 text-red" />
                 <address className="not-italic">{fullAddressLine()}</address>
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-metal">Teléfono y WhatsApp</dt>
+              <dt className="text-base text-metal">Teléfono y WhatsApp</dt>
               <dd className="mt-2 flex items-center gap-3 text-lg">
                 <Phone className="size-5 text-red" />
                 <a
@@ -136,7 +136,7 @@ export function Visit() {
             </div>
             {site.email && (
               <div>
-                <dt className="text-sm text-metal">Email</dt>
+                <dt className="text-base text-metal">Correo</dt>
                 <dd className="mt-2 text-lg">
                   <a
                     href={`mailto:${site.email}`}
@@ -148,7 +148,7 @@ export function Visit() {
               </div>
             )}
             <div>
-              <dt className="text-sm text-metal">Horario</dt>
+              <dt className="text-base text-metal">Horario</dt>
               <dd className="mt-2 text-lg">
                 {site.openingHours ? (
                   <ul>
@@ -160,8 +160,8 @@ export function Visit() {
                   </ul>
                 ) : (
                   <span className="text-metal">
-                    Consúltanos el horario por teléfono o WhatsApp antes de tu
-                    visita.
+                    Llámanos o escríbenos por WhatsApp antes de venir y te
+                    decimos cuándo estamos.
                   </span>
                 )}
               </dd>
@@ -169,7 +169,7 @@ export function Visit() {
           </dl>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <VisitPlanner
-              label="Pedir visita"
+              label="Quiero ir a verlos"
               className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-red px-6 font-semibold text-white transition-colors hover:bg-red-hi"
             />
             <ButtonLink

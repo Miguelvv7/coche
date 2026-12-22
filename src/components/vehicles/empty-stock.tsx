@@ -10,21 +10,20 @@ export function EmptyStock({ compact = false }: { compact?: boolean }) {
     <div
       className={`rounded-xl border border-dashed border-white/20 ${compact ? "p-8" : "p-8 sm:p-14"}`}
     >
-      <p className="eyebrow">Stock en actualización</p>
+      <p className="eyebrow">Estamos en ello</p>
       <p className="display mt-4 text-[clamp(1.6rem,4vw,2.25rem)]">
-        Estamos subiendo nuestros vehículos.
+        Estamos subiendo los coches.
       </p>
       <p className="mt-4 max-w-lg text-metal">
-        El catálogo online se está preparando. Mientras tanto, pregúntanos
-        directamente por los coches que tenemos en exposición o cuéntanos qué
-        buscas.
+        Todavía no están en la web, pero en la nave sí. Pregúntanos qué
+        tenemos o dinos qué buscas.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <ButtonLink href={whatsappUrl(whatsappMessages.general)} external>
-          Preguntar por el stock
+          Preguntar por WhatsApp
         </ButtonLink>
         <ButtonLink href="/a-la-carta" variant="ghost">
-          Buscar a la carta
+          Que me lo busquen
         </ButtonLink>
       </div>
     </div>

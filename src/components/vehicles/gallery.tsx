@@ -77,7 +77,7 @@ export function Gallery({
 
   if (total === 0) {
     return (
-      <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-graphite font-medium text-xs text-mute">
+      <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-graphite font-medium text-sm text-mute">
         Fotografías próximamente
       </div>
     );
@@ -139,7 +139,7 @@ export function Gallery({
               <Chevron className="size-5" />
             </button>
             <p
-              className="absolute bottom-3 right-3 rounded-md bg-ink/70 px-2.5 py-1 font-medium text-xs backdrop-blur"
+              className="absolute bottom-3 right-3 rounded-md bg-ink/70 px-2.5 py-1 font-medium text-sm backdrop-blur"
               aria-live="polite"
             >
               {index + 1} / {total}
@@ -201,7 +201,7 @@ export function Gallery({
         className="fixed inset-0 z-[60] bg-black"
       >
         <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3">
-          <p className="font-medium text-xs text-metal">
+          <p className="font-medium text-sm text-metal">
             {index + 1} / {total}
           </p>
           <button

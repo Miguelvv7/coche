@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Compare, Heart, Share } from "@/components/ui/icons";
+import { ArrowRight, Compare, Heart, Share } from "@/components/ui/icons";
 import { useCompare, useFavorites } from "./saved";
 
 /** Menú nativo de compartir del móvil o, si no existe, copia el enlace. */
@@ -24,36 +24,45 @@ export function useShare(title: string, path: string) {
   return { share, copied };
 }
 
-const overlayBtn =
-  "relative z-10 inline-flex size-11 items-center justify-center rounded-full bg-ink/65 text-white ring-1 ring-white/15 transition hover:bg-ink/85 hover:ring-white/40 active:scale-90 aria-pressed:bg-red aria-pressed:ring-red";
+const cardBtn =
+  "relative z-10 inline-flex min-h-12 items-center justify-center gap-2 text-[0.95rem] font-medium text-paper/90 transition-colors hover:bg-white/5 active:bg-white/10 disabled:opacity-40 aria-pressed:text-red-hi";
 
-/** Botones sobre la foto de la tarjeta: guardar y comparar. */
+/** Pie de la tarjeta: guardar, comparar y ver el coche, siempre con su nombre escrito. */
 export function CardActions({ id, title }: { id: string; title: string }) {
   const favorites = useFavorites();
   const compare = useCompare();
   const fav = favorites.has(id);
   const comparing = compare.has(id);
   return (
-    <div className="flex flex-col gap-2">
-      <button
-        type="button"
-        onClick={() => favorites.toggle(id)}
-        className={overlayBtn}
-        aria-pressed={fav}
-        aria-label={`Guardar ${title}`}
+    <div className="mt-auto">
+      <div className="grid grid-cols-2 divide-x divide-white/10 border-t border-white/10">
+        <button
+          type="button"
+          onClick={() => favorites.toggle(id)}
+          className={cardBtn}
+          aria-pressed={fav}
+          aria-label={`Guardar ${title}`}
+        >
+          <Heart filled={fav} /> {fav ? "Guardado" : "Guardar"}
+        </button>
+        <button
+          type="button"
+          onClick={() => compare.toggle(id)}
+          disabled={!comparing && compare.full}
+          className={cardBtn}
+          aria-pressed={comparing}
+          aria-label={`Comparar ${title}`}
+        >
+          <Compare /> {comparing ? "Elegido" : "Comparar"}
+        </button>
+      </div>
+      {/* La tarjeta entera ya es un enlace: esto solo lo deja claro a la vista */}
+      <span
+        aria-hidden="true"
+        className="flex min-h-13 items-center justify-center gap-2 bg-white/[.08] font-semibold transition-colors group-hover:bg-red"
       >
-        <Heart filled={fav} />
-      </button>
-      <button
-        type="button"
-        onClick={() => compare.toggle(id)}
-        disabled={!comparing && compare.full}
-        className={`${overlayBtn} disabled:opacity-40`}
-        aria-pressed={comparing}
-        aria-label={`Comparar ${title}`}
-      >
-        <Compare />
-      </button>
+        Ver este coche <ArrowRight className="size-5" />
+      </span>
     </div>
   );
 }
@@ -74,7 +83,7 @@ export function DetailActions({
   const fav = favorites.has(id);
   const comparing = compare.has(id);
   const cls =
-    "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg bg-white/[.06] text-xs font-medium text-paper/80 transition active:scale-95 hover:bg-white/10 aria-pressed:text-red-hi disabled:opacity-40";
+    "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg bg-white/[.06] text-sm font-medium text-paper/90 transition active:scale-95 hover:bg-white/10 aria-pressed:text-red-hi disabled:opacity-40";
   return (
     <div className="grid grid-cols-3 gap-2">
       <button
@@ -92,10 +101,10 @@ export function DetailActions({
         disabled={!comparing && compare.full}
         onClick={() => compare.toggle(id)}
       >
-        <Compare /> {comparing ? "Comparando" : "Comparar"}
+        <Compare /> {comparing ? "Elegido" : "Comparar"}
       </button>
       <button type="button" className={cls} onClick={share}>
-        <Share /> {copied ? "Enlace copiado" : "Compartir"}
+        <Share /> {copied ? "Enlace copiado" : "Enviar"}
       </button>
     </div>
   );

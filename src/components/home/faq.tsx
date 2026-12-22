@@ -11,23 +11,23 @@ export function faqItems() {
     },
     {
       q: "¿Qué vehículos vende JCL Automoción?",
-      a: "Vehículos seminuevos, de ocasión (segunda mano), Km 0 y de importación, de distintas marcas. También ofrecemos un servicio de búsqueda de vehículos a la carta. Llevamos más de 20 años en la compraventa de coches.",
+      a: "Vehículos seminuevos, de ocasión (segunda mano), Km 0 y de importación, de distintas marcas. Y si no tenemos el que quieres, te lo buscamos a la carta. Llevamos más de 20 años en la compraventa de coches.",
     },
     {
       q: "¿Los coches tienen garantía?",
       a: "Sí. Todos nuestros vehículos se entregan con garantía mecánica y una revisión completa previa. Pregúntanos las condiciones concretas de cada coche.",
     },
     {
-      q: "¿Puedo encargar un coche a la carta?",
-      a: "Sí. Cuéntanos por WhatsApp qué vehículo buscas y te informamos sobre nuestro servicio de búsqueda a la carta.",
+      q: "¿Me podéis buscar un coche que no tenéis?",
+      a: "Sí. Cuéntanos por WhatsApp qué coche buscas y te explicamos cómo te lo buscamos.",
     },
     {
       q: "¿Qué coches tenéis disponibles ahora mismo?",
-      a: "Todos los vehículos publicados aparecen en la sección «Vehículos» con su estado actualizado (disponible, reservado o vendido), precio, año, kilómetros, combustible y cambio.",
+      a: "Todos los vehículos publicados aparecen en el apartado «Coches» con su estado actualizado (disponible, reservado o vendido), precio, año, kilómetros, combustible y cambio.",
     },
     {
       q: "¿Cómo puedo contactar con JCL Automoción?",
-      a: `Por teléfono o WhatsApp en el ${site.phone.display}, por email en ${site.email}, o por Instagram (@jcl_automocion).`,
+      a: `Por teléfono o WhatsApp en el ${site.phone.display}, por correo en ${site.email}, o por Instagram (@jcl_automocion).`,
     },
   ];
 }

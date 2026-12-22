@@ -44,8 +44,8 @@ function Spec({
   if (value === null || value === undefined || value === "") return null;
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3 last:border-b-0">
-      <dt className="text-sm text-metal">{label}</dt>
-      <dd className="text-right font-medium text-sm">{value}</dd>
+      <dt className="text-metal">{label}</dt>
+      <dd className="text-right font-semibold">{value}</dd>
     </div>
   );
 }
@@ -86,19 +86,19 @@ function ContactCta({ v }: { v: Vehicle }) {
         rel="noopener noreferrer"
         className="group flex min-h-14 items-center justify-center gap-3 rounded-md bg-red font-semibold text-white shadow-[0_14px_36px_-12px_rgba(201,31,44,.85)] transition-colors hover:bg-red-hi"
       >
-        <WhatsApp className="size-5" /> Me interesa este coche
+        <WhatsApp className="size-5" /> Preguntar por WhatsApp
         <ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
       <a
         href={telUrl}
-        className="flex min-h-14 items-center justify-center gap-3 rounded-md border border-white/25 font-semibold text-sm transition-colors hover:border-white hover:bg-white/5"
+        className="flex min-h-14 items-center justify-center gap-3 rounded-md border border-white/25 font-semibold transition-colors hover:border-white hover:bg-white/5"
       >
         <Phone className="size-5" /> Llamar al {site.phone.display}
       </a>
       <VisitPlanner
         car={vehicleName(v)}
-        label="Ir a verlo a Peñaflor"
-        className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border border-white/25 text-sm font-semibold transition-colors hover:border-white hover:bg-white/5"
+        label="Quiero ir a verlo"
+        className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border border-white/25 font-semibold transition-colors hover:border-white hover:bg-white/5"
       />
     </div>
   );
@@ -122,7 +122,7 @@ export function VehicleDetailView({
         {v.demo && (
           <p
             role="note"
-            className="mb-3 rounded-md border-l-2 border-red bg-graphite px-3 py-2 text-xs text-metal sm:mb-6 sm:px-4 sm:py-3 sm:text-sm"
+            className="mb-3 rounded-md border-l-2 border-red bg-graphite px-3 py-2 text-sm text-metal sm:mb-6 sm:px-4 sm:py-3 sm:text-sm"
           >
             <strong className="text-paper">Vehículo de ejemplo.</strong>{" "}
             <span className="sm:hidden">No está a la venta.</span>
@@ -145,7 +145,7 @@ export function VehicleDetailView({
             <li aria-hidden="true">/</li>
             <li>
               <Link href="/vehiculos" className="hover:text-white">
-                Vehículos
+                Coches
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -228,8 +228,8 @@ export function VehicleDetailView({
                     className={`flex flex-col items-center gap-2 px-2 py-5 text-center ${i % 2 === 1 ? "border-l border-white/10" : ""} ${i > 1 ? "border-t border-white/10 sm:border-t-0 lg:border-t xl:border-t-0" : ""} sm:border-l sm:first:border-l-0 lg:border-l-0 lg:[&:nth-child(even)]:border-l xl:border-l xl:first:border-l-0`}
                   >
                     <Icon className="size-6 text-paper/80" />
-                    <dt className="sr-only">{k}</dt>
-                    <dd className="text-sm font-semibold">{val}</dd>
+                    <dt className="-mb-1 text-sm text-metal">{k}</dt>
+                    <dd className="font-semibold">{val}</dd>
                   </div>
                 ))}
               </dl>
@@ -254,7 +254,7 @@ export function VehicleDetailView({
             className="rounded-xl border border-white/10 bg-graphite p-6 sm:p-7 lg:col-span-5"
           >
             <h2 id="specs" className="display text-[2rem]">
-              Especificaciones
+              Datos del coche
             </h2>
             <dl className="mt-4">
               <Spec label="Marca" value={v.make} />
@@ -277,7 +277,7 @@ export function VehicleDetailView({
                 }
               />
               <Spec
-                label="Etiqueta ambiental"
+                label="Etiqueta de la DGT"
                 value={v.envLabel ? envLabelText[v.envLabel] : null}
               />
               <Spec label="Puertas" value={v.doors} />
@@ -305,13 +305,13 @@ export function VehicleDetailView({
             {v.equipment.length > 0 && (
               <section aria-labelledby="equip">
                 <h2 id="equip" className="display text-[2.5rem]">
-                  Equipamiento
+                  Qué lleva
                 </h2>
                 <ul className="mt-6 grid gap-x-6 sm:grid-cols-2">
                   {v.equipment.map((e) => (
                     <li
                       key={e}
-                      className="flex items-start gap-3 border-b border-white/10 py-3 text-sm"
+                      className="flex items-start gap-3 border-b border-white/10 py-3"
                     >
                       <span
                         aria-hidden="true"
@@ -326,7 +326,7 @@ export function VehicleDetailView({
             {v.history && (
               <section aria-labelledby="hist">
                 <h2 id="hist" className="display text-[2.5rem]">
-                  Historial y mantenimiento
+                  Su historia
                 </h2>
                 <p className="mt-6 whitespace-pre-line leading-relaxed text-paper/85">
                   {v.history}
@@ -347,13 +347,13 @@ export function VehicleDetailView({
                 id="related"
                 className="display text-[clamp(2.8rem,6vw,4rem)]"
               >
-                Otros vehículos
+                Otros coches
               </h2>
               <Link
                 href="/vehiculos"
-                className="hidden items-center gap-2 font-medium text-xs hover:text-red sm:inline-flex"
+                className="hidden items-center gap-2 min-h-11 font-medium hover:text-red-hi sm:inline-flex"
               >
-                <ArrowLeft /> Todo el stock
+                <ArrowLeft /> Ver todos los coches
               </Link>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -367,14 +367,12 @@ export function VehicleDetailView({
         )}
       </div>
 
-      {/* CTA fijo en móvil: reserva espacio para no tapar contenido */}
-      <div aria-hidden="true" className="h-24 lg:hidden" />
+      {/* Barra fija en móvil. El hueco para no tapar el pie lo reserva TabBar */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-ink/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-        <div className="flex items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs text-metal">{vehicleName(v)}</p>
+        <div className="flex items-center gap-2">
+          <div className="hidden min-w-0 flex-1 min-[385px]:block">
             <p
-              className={`text-lg font-bold ${sold ? "text-mute line-through" : ""}`}
+              className={`whitespace-nowrap text-xl font-bold ${sold ? "text-mute line-through" : ""}`}
             >
               {formatPrice(v.price)}
             </p>
@@ -384,24 +382,23 @@ export function VehicleDetailView({
               href="/vehiculos"
               className="flex min-h-12 items-center rounded-md border border-white/25 px-4 font-medium text-[0.8125rem]"
             >
-              Ver stock
+              Ver otros coches
             </Link>
           ) : (
             <>
               <a
                 href={telUrl}
-                aria-label={`Llamar al ${site.phone.display}`}
-                className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg ring-1 ring-white/25"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg px-3 max-[384px]:flex-1 font-semibold ring-1 ring-white/30"
               >
-                <Phone className="size-5" />
+                <Phone className="size-5" /> Llamar
               </a>
               <a
                 href={whatsappUrl(whatsappMessages.vehicle(name, v.reference))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-2 rounded-lg bg-red px-5 font-semibold text-white"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-red px-3 max-[384px]:flex-1 font-semibold text-white"
               >
-                <WhatsApp className="size-5" /> Me interesa
+                <WhatsApp className="size-5" /> WhatsApp
               </a>
             </>
           )}

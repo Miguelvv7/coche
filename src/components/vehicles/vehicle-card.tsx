@@ -4,7 +4,6 @@ import Link from "next/link";
 import { formatKm, formatPrice } from "@/lib/vehicles/format";
 import {
   categoryLabel,
-  envLabelText,
   fuelLabel,
   statusLabel,
   transmissionLabel,
@@ -20,7 +19,7 @@ const statusTone: Record<Vehicle["status"], string> = {
   proximamente: "bg-white/90 text-ink",
 };
 
-const tag = "rounded px-2 py-1 text-xs font-semibold leading-none";
+const tag = "rounded px-2 py-1 text-sm font-semibold leading-none";
 
 /**
  * Tarjeta de vehículo: la foto manda y el nombre y el precio van sobre ella.
@@ -62,7 +61,7 @@ export function VehicleCard({
       }`}
     />
   ) : (
-    <div className="flex h-full items-center justify-center text-xs font-medium text-white/40">
+    <div className="flex h-full items-center justify-center text-sm font-medium text-white/60">
       Fotos próximamente
     </div>
   );
@@ -97,11 +96,6 @@ export function VehicleCard({
             <span className={`${tag} bg-ink/80 text-white`}>Ejemplo</span>
           )}
         </div>
-        {!compact && (
-          <div className="absolute right-3 top-3">
-            <CardActions id={v.id} title={name} />
-          </div>
-        )}
 
         <div
           className={`absolute inset-x-0 bottom-0 ${compact ? "p-3" : "p-4 sm:p-5"}`}
@@ -143,37 +137,28 @@ export function VehicleCard({
       </div>
 
       {compact ? (
-        <p className="px-3 py-2.5 text-xs text-paper/65">
+        <p className="px-3 py-2.5 text-sm text-paper/80">
           {v.year}, {formatKm(v.km)}
         </p>
       ) : (
-        <dl className="grid grid-cols-[auto_1fr_auto_auto] text-[0.8125rem] text-paper/80">
+        <dl className="grid grid-cols-2 px-4 py-2 text-[0.95rem] sm:px-5">
           {[
             ["Año", String(v.year)],
             ["Kilómetros", formatKm(v.km)],
-            [
-              "Combustible",
-              v.envLabel && v.envLabel !== "sin_etiqueta"
-                ? `${fuelLabel[v.fuel]} ${envLabelText[v.envLabel]}`
-                : fuelLabel[v.fuel],
-            ],
-            [
-              "Cambio",
-              v.transmission === "automatico"
-                ? "Auto."
-                : transmissionLabel[v.transmission],
-            ],
+            ["Combustible", fuelLabel[v.fuel]],
+            ["Cambio", transmissionLabel[v.transmission]],
           ].map(([label, value]) => (
             <div
               key={label}
-              className="border-l border-white/10 px-2.5 py-3.5 text-center first:border-l-0 sm:px-3"
+              className="py-1.5"
             >
-              <dt className="sr-only">{label}</dt>
-              <dd className="truncate">{value}</dd>
+              <dt className="text-sm text-metal">{label}</dt>
+              <dd className="font-semibold">{value}</dd>
             </div>
           ))}
         </dl>
       )}
+      {!compact && <CardActions id={v.id} title={name} />}
     </article>
   );
 }

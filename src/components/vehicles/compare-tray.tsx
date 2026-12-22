@@ -9,7 +9,12 @@ import { useCompare } from "./saved";
 export function CompareTray() {
   const pathname = usePathname();
   const { ids, max, clear } = useCompare();
-  if (ids.length === 0 || pathname === "/comparar") return null;
+  // Solo donde se eligen coches: en el resto de páginas estorbaría
+  const choosing =
+    pathname === "/" ||
+    pathname === "/descubrir" ||
+    pathname.startsWith("/vehiculos");
+  if (ids.length === 0 || !choosing) return null;
   // En Descubrir la parte de abajo la ocupan los datos y los botones del coche
   const position =
     pathname === "/descubrir"

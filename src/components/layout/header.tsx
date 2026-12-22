@@ -4,11 +4,12 @@ import Form from "next/form";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { mainNav } from "@/config/nav";
+import { mainNav, mobileNav } from "@/config/nav";
 import { fullAddressLine, site } from "@/config/site";
 import { whatsappMessages, whatsappUrl, telUrl } from "@/lib/whatsapp";
 import {
   Close,
+  Heart,
   Instagram,
   Menu,
   Phone,
@@ -17,6 +18,7 @@ import {
   WhatsApp,
 } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
+import { useFavorites } from "@/components/vehicles/saved";
 
 /** Lee la ruta actual (hook dinámico) y la pasa al header. Se envuelve en <Suspense> en el layout. */
 export function HeaderWithPath() {
@@ -24,6 +26,7 @@ export function HeaderWithPath() {
 }
 
 export function Header({ pathname }: { pathname: string | null }) {
+  const { favs } = useFavorites();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -132,7 +135,7 @@ export function Header({ pathname }: { pathname: string | null }) {
         <div className="container-x flex h-16 items-center justify-between lg:h-20">
           <Link
             href="/"
-            className="flex items-center gap-3"
+            className="flex shrink-0 items-center gap-3"
             aria-label="JCL Automoción — Inicio"
           >
             <Logo size={46} priority />
@@ -140,17 +143,17 @@ export function Header({ pathname }: { pathname: string | null }) {
 
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {mainNav.map((item) => (
+              {mainNav.slice(1).map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="relative px-3 py-2 text-sm font-medium text-paper/75 transition-colors hover:text-white aria-[current=page]:text-red-hi"
+                    className="relative whitespace-nowrap px-2 py-2 text-[0.9rem] font-medium text-paper/85 xl:px-3 transition-colors hover:text-white aria-[current=page]:text-red-hi"
                   >
                     {item.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 -bottom-1 h-[2px] origin-left bg-red-hi transition-transform duration-500 ${
+                      className={`absolute inset-x-2 -bottom-1 xl:inset-x-3 h-[2px] origin-left bg-red-hi transition-transform duration-500 ${
                         isActive(item.href) ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
@@ -171,22 +174,34 @@ export function Header({ pathname }: { pathname: string | null }) {
                 setOpen(false);
                 setSearchOpen((s) => !s);
               }}
-              className="inline-flex size-11 items-center justify-center rounded-md text-red-hi transition-colors hover:bg-white/5 hover:text-white"
+              className="hidden size-11 items-center justify-center rounded-md text-red-hi xl:inline-flex transition-colors hover:bg-white/5 hover:text-white"
             >
               {searchOpen ? <Close /> : <Search />}
             </button>
+            <Link
+              href="/guardados"
+              aria-label={`Coches guardados${favs.length ? ` (${favs.length})` : ""}`}
+              className="relative inline-flex size-11 items-center justify-center rounded-md hover:bg-white/5"
+            >
+              <Heart className="size-6" filled={favs.length > 0} />
+              {favs.length > 0 && (
+                <span className="absolute right-0 top-0.5 min-w-5 rounded-full bg-red px-1 text-center text-[0.75rem] font-bold leading-5 text-white">
+                  {favs.length}
+                </span>
+              )}
+            </Link>
             <a
               href={whatsappUrl(whatsappMessages.general)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-11 items-center gap-2 rounded-md bg-red px-4 font-medium text-[0.8125rem] text-white transition-colors hover:bg-red-hi md:inline-flex"
+              className="hidden min-h-11 items-center gap-2 rounded-md bg-red px-4 font-semibold text-sm text-white transition-colors hover:bg-red-hi md:inline-flex"
             >
               <WhatsApp className="size-4" /> WhatsApp
             </a>
             <button
               ref={toggleRef}
               type="button"
-              className="inline-flex size-11 items-center justify-center lg:hidden"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 font-semibold ring-1 ring-white/25 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -196,10 +211,11 @@ export function Header({ pathname }: { pathname: string | null }) {
               }}
             >
               {open ? (
-                <Close className="size-6" />
+                <Close className="size-5" />
               ) : (
-                <Menu className="size-6" />
+                <Menu className="size-5" />
               )}
+              <span aria-hidden="true">{open ? "Cerrar" : "Menú"}</span>
             </button>
           </div>
         </div>
@@ -262,13 +278,13 @@ export function Header({ pathname }: { pathname: string | null }) {
           className="container-x flex min-h-full flex-col justify-between gap-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4"
         >
           <ul className="space-y-1">
-            {mainNav.map((item, i) => (
+            {mobileNav.map((item, i) => (
               <li key={item.href} className="overflow-hidden">
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline display border-b border-white/10 py-3 text-[2.4rem] text-paper aria-[current=page]:text-red-hi"
+                  className="flex items-baseline display border-b border-white/10 py-2.5 text-[2.1rem] text-paper aria-[current=page]:text-red-hi"
                   style={{
                     animation: open
                       ? `rise .7s var(--ease-out-expo) ${0.04 * i}s both`
@@ -285,15 +301,15 @@ export function Header({ pathname }: { pathname: string | null }) {
               href={whatsappUrl(whatsappMessages.general)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-14 items-center justify-center gap-3 bg-red font-medium text-sm text-white"
+              className="flex min-h-14 items-center justify-center gap-3 rounded-lg bg-red font-semibold text-white"
             >
               <WhatsApp className="size-5" /> Escríbenos por WhatsApp
             </a>
             <a
               href={telUrl}
-              className="flex min-h-14 items-center justify-center gap-3 border border-white/20 font-medium text-sm"
+              className="flex min-h-14 items-center justify-center gap-3 rounded-lg border border-white/25 font-semibold"
             >
-              <Phone className="size-5" /> {site.phone.display}
+              <Phone className="size-5" /> Llamar al {site.phone.display}
             </a>
           </div>
         </nav>

@@ -26,7 +26,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: "Ver coches", url: "/vehiculos" },
-      { name: "Descubrir", url: "/descubrir" },
+      { name: "Fotos de los coches", url: "/descubrir" },
       { name: "Guardados", url: "/guardados" },
     ],
   };

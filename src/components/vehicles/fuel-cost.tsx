@@ -26,7 +26,7 @@ export function FuelCost({ litres }: { litres: number }) {
         </span>{" "}
         <span className="text-metal">en combustible</span>
       </p>
-      <label className="mt-4 block text-sm">
+      <label className="mt-4 block text-base">
         <span className="flex justify-between">
           Kilómetros al mes <strong>{formatNumber(km)} km</strong>
         </span>
@@ -41,7 +41,7 @@ export function FuelCost({ litres }: { litres: number }) {
           onChange={(e) => setKm(Number(e.target.value))}
         />
       </label>
-      <label className="mt-1 block text-sm">
+      <label className="mt-1 block text-base">
         <span className="flex justify-between">
           Precio del litro{" "}
           <strong>{price.toFixed(2).replace(".", ",")} €</strong>
@@ -57,7 +57,7 @@ export function FuelCost({ litres }: { litres: number }) {
           onChange={(e) => setPrice(Number(e.target.value))}
         />
       </label>
-      <p className="mt-2 text-xs leading-relaxed text-mute">
+      <p className="mt-2 text-sm leading-relaxed text-metal">
         Orientativo, con {String(litres).replace(".", ",")} l/100 km de consumo
         homologado. El precio del litro es un ejemplo: ajústalo al de tu
         gasolinera. El gasto real depende de cómo conduzcas.
