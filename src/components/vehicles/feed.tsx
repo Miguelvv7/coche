@@ -194,7 +194,7 @@ function Slide({
           <span className={`${railIcon} ${comparing ? "!bg-red" : ""}`}>
             <Compare className="size-6" />
           </span>
-          Comparar
+          {comparing ? "Elegido" : "Comparar"}
         </button>
         <button type="button" className={railBtn} onClick={share}>
           <span className={railIcon}>
