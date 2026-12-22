@@ -62,14 +62,15 @@ const nextConfig: NextConfig = {
       ? [{ protocol: "https", hostname: supabaseUrl.hostname, pathname: "/storage/v1/object/public/**" }]
       : [],
   },
-  // Las fotos de ejemplo se leen del disco al generar la imagen para compartir.
+  // Archivos que se leen del disco al generar las imágenes para compartir. Las claves son globs:
+  // hay que usar "*" porque "[slug]" se interpretaría como un conjunto de caracteres.
   outputFileTracingIncludes: {
-    "/compartir/[slug]": [
+    "/compartir/*": [
       "./public/demo/**",
       "./public/brand/jcl-logo.png",
       "./src/assets/*.ttf",
     ],
-    "/api/admin/historia/[id]": [
+    "/api/admin/historia/*": [
       "./public/brand/jcl-logo.png",
       "./src/assets/*.ttf",
     ],
